@@ -110,7 +110,9 @@ window.ABOUT = {
     reflection  A few sentences on how it went and what you learned.
                 For an idea card, this is where your idea goes.
     art         Which little concept picture to show:
-                "mountain", "tracker", "coach", "language", or "calendar".
+                "mountain", "tracker", "coach", "language", "calendar", or "lodge".
+                Three of them also change the room inside the shop: "coach" is the
+                coaches' room, "language" the snowboard shop, and "lodge" the lodge lobby.
 */
 
 window.ARTIFACTS = [
@@ -198,6 +200,6 @@ window.ARTIFACTS = [
       "and the AI coach from Artifact 3. " +
       "This week I planned it with Claude Code and wrote every decision down in ROADMAP.md, keeping what I decided apart from what Claude only suggested, " +
       "and I started the log. Next I will test Jump Lab on real clips of my own jumps.",
-    art: "calendar",
+    art: "lodge",
   },
 ];

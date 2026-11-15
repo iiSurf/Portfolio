@@ -715,6 +715,106 @@ a.board-link:hover, a.board-link:focus-visible { color: var(--neon); outline: no
   .snow-room .keeper .keeper-svg { width: auto; height: 100%; }
 }
 
+/* ---------- Inside Artifact 5's shop: the lodge lobby (lodgeInteriorHTML in script.js) ----------
+   Log walls, a stone fireplace with the fire going on the left, and a window onto a frozen pond on the right. The front
+   desk is the counter, and it only runs along the right of the room, so the hearth, the rug and the armchair show. The
+   innkeeper stands behind it with the key rack on the wall behind them: the rack is part of .keeper, so it stays with
+   the innkeeper on every screen. The innkeeper is sized by the height of the screen, which keeps the rack just under
+   the window. */
+.lodge-room { background: #c48e58; }
+.lodge-room .int-back { box-shadow: 0 6px 18px rgba(0, 0, 0, .22), 0 0 0 3px #6b4524; }
+.lodge-room .keeper { right: 2vw; bottom: 13.5vh; width: auto; height: 40vh; animation: none; }
+/* only the innkeeper bobs (the rack is on the wall); position: relative draws them in front of the rack */
+.lodge-room .keeper .keeper-svg { position: relative; width: auto; height: 100%; animation: keeper 4s ease-in-out infinite; }
+.lodge-rack { position: absolute; left: -45%; top: 12%; width: 148%; height: auto; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .28)); }
+/* the bubble sits left of the innkeeper, under the rack and over the desk, so it never covers the window or the keys */
+.lodge-room .keeper > .keeper-say { right: 100%; left: auto; bottom: 24%; margin-right: 12px; width: 190px; border-radius: 16px 4px 16px 16px; }
+.lodge-room .keeper > .keeper-say::after { top: 20px; left: 100%; border: 9px solid transparent; border-left-color: #fbe9d0; border-right-width: 0; }
+.lodge-room .counter {
+  left: auto;
+  width: 44vw;
+  height: 17vh;
+  border-top-color: #8a5a30;
+  border-radius: 16px 0 0 0;
+  background:
+    linear-gradient(rgba(0, 0, 0, .3), transparent 30%),
+    repeating-linear-gradient(90deg, transparent 0 20px, rgba(0, 0, 0, .2) 20px 23px, transparent 23px 132px),
+    #6b4524;
+  box-shadow: inset 0 6px 0 #a8794a, -8px -8px 30px rgba(0, 0, 0, .3);
+}
+/* a brass plate on the front of the desk */
+.lodge-room .counter::after {
+  content: "Front desk";
+  position: absolute;
+  left: 9%;
+  top: 30%;
+  padding: 6px 14px 5px;
+  border-radius: 6px;
+  background: #f2b83f;
+  color: #3a2400;
+  font: 800 .72rem/1.2 var(--font-display);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  box-shadow: 0 3px 0 #c48a1e, 0 6px 12px rgba(0, 0, 0, .3);
+}
+.desk-bell { left: 4%; width: 58px; }
+.desk-pass { left: 15%; width: 150px; }
+.desk-mug { left: 43%; width: 40px; }
+/* the room's little movements: lights twinkle, the fire flickers and throws sparks, snow falls past the window, and on the
+   pond two blade buddies and a skater glide by while a third buddy spins now and then */
+.lg-bulb { animation: lgTwinkle 2.6s ease-in-out infinite; }
+.lg-glow { animation: lgGlow 2.3s ease-in-out infinite alternate; }
+.lg-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: lgFlame 1.3s ease-in-out infinite alternate; }
+.lg-flame.b { animation-duration: .9s; animation-delay: -.4s; }
+.lg-flame.c { animation-duration: 1.1s; animation-delay: -.7s; }
+.lg-flame.d { animation-duration: .7s; animation-delay: -.2s; }
+.lg-spark { opacity: 0; animation: lgSpark 3.2s ease-out infinite; }
+.lg-snow circle { animation: lgSnow 7s linear infinite; }
+.lg-glide.a { animation: lgGlideA 19s linear -4s infinite; }
+.lg-glide.b { animation: lgGlideB 24s linear -9s infinite; }
+.lg-glide.c { animation: lgGlideC 31s linear -12s infinite; }
+.lg-spin { transform-box: fill-box; transform-origin: center; animation: lgSpin 9s ease-in-out infinite; }
+@keyframes lgTwinkle { 50% { opacity: .4; } }
+@keyframes lgGlow { from { opacity: .7; } to { opacity: 1; } }
+@keyframes lgFlame { from { transform: scale(1, 1) skewX(-2deg); } to { transform: scale(.93, .84) skewX(3deg); } }
+@keyframes lgSpark { 0% { transform: translate(0, 0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(8px, -84px); opacity: 0; } }
+@keyframes lgSnow { from { transform: translate(0, -40px); } to { transform: translate(22px, 400px); } }
+@keyframes lgGlideA { from { transform: translateX(-180px); } to { transform: translateX(460px); } }
+@keyframes lgGlideB { from { transform: translateX(170px); } to { transform: translateX(-470px); } }
+@keyframes lgGlideC { from { transform: translateX(-340px); } to { transform: translateX(290px); } }
+@keyframes lgSpin { 0%, 62% { transform: rotate(0deg); } 84%, 100% { transform: rotate(720deg); } }
+/* squarer screens: a shorter rack, so it stays clear of the board */
+@media (min-width: 901px) and (min-aspect-ratio: 1/1) and (max-aspect-ratio: 3/2) {
+  .lodge-rack { left: -28%; width: 131%; }
+}
+@media (max-width: 900px), (max-aspect-ratio: 1/1) {
+  .lodge-room .keeper { right: 50%; transform: translateX(50%); bottom: calc(13vh - 20px); bottom: calc(13svh - 20px); height: 22vh; height: 22svh; }
+  .lodge-room .keeper .keeper-svg { animation: none; }
+  .lodge-rack { left: -24%; }
+  .lodge-room .counter { left: 0; width: auto; height: 13vh; height: 13svh; border-radius: 0; }
+  .lodge-room .counter::after { left: 5%; top: 26%; padding: 4px 10px 3px; font-size: .6rem; }
+  .desk-bell { left: 5%; width: 44px; }
+  .desk-pass { left: auto; right: 34%; width: 112px; }
+  .desk-mug { display: none; }
+}
+/* Tall screens see the left of the room, where the fire is, in place of its middle; the desk moves to the right */
+@media (max-aspect-ratio: 1/1) {
+  .lodge-room .int-decor { right: auto; width: auto; height: 100%; transform: translateX(-6.25%); }
+  /* left out here: the board would hide all but the toes of the soft guards on the mantel, and only the tail of the
+     buddy on the armchair would show at the edge of the screen */
+  .lg-stock, .lg-nap { display: none; }
+  .lodge-room .keeper { right: 4%; transform: none; }
+  .lodge-rack { left: -22%; width: 126%; }
+  .lodge-room .counter { left: auto; width: 58%; border-radius: 12px 0 0 0; }
+}
+@media (min-aspect-ratio: 1/1) and (max-height: 520px) {
+  .lodge-room .keeper { right: 3vw; transform: none; bottom: calc(13vh - 18px); bottom: calc(13svh - 18px); height: 56vh; height: 56svh; }
+  .lodge-rack { left: -45%; }
+  .lodge-room .keeper > .keeper-say { display: none; }
+  .lodge-room .counter { left: auto; width: 44vw; height: 13vh; height: 13svh; border-radius: 12px 0 0 0; }
+  .lodge-room .counter svg { margin-bottom: 16px; }
+}
+
 /* ---------- Inside the skate fitting shop ----------
    Like a real skate shop: a pale slatwall runs from the floor almost to the ceiling, right of the snowy window.
    The letter board hangs on it from two hooks; beside it a wall of figure skate boots sits at eye level (framed

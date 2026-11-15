@@ -3093,7 +3093,21 @@
           s += '<rect x="' + (24 + c * 13.5) + '" y="' + (38 + r * 10) + '" width="9" height="6" rx="1.5" fill="' + (hot ? "#f2b83f" : "rgba(216,224,242,.35)") + '"/>';
         }
         return s;
-      })()
+      })(),
+    // a snowy lodge with lit windows, between two pines, by a frozen pond
+    lodge:
+      '<path d="M4,62 L24,36 L36,50 L50,30" fill="none" stroke="#cfe3ff" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" opacity=".7"/>' +
+      '<path d="M76,34 V24 h7 v17" fill="none" stroke="#d8e0f2" stroke-width="1.3" stroke-linejoin="round"/>' +
+      '<rect x="40" y="50" width="40" height="26" fill="rgba(255,255,255,.08)" stroke="#d8e0f2" stroke-width="1.2"/>' +
+      '<path d="M33,52 L60,24 L87,52" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>' +
+      '<circle cx="60" cy="41" r="4" fill="#f2b83f"/>' +
+      '<rect x="45" y="57" width="9" height="8" rx="1" fill="#f2b83f"/><rect x="66" y="57" width="9" height="8" rx="1" fill="#f2b83f"/>' +
+      '<path d="M56,76 V68 a4,4 0 0 1 8,0 V76 Z" fill="#e0457a"/>' +
+      '<g fill="#7be3ff" opacity=".85"><path d="M20,76 L13,76 L20,62 L27,76 Z"/><path d="M100,76 L92,76 L100,58 L108,76 Z"/></g>' +
+      '<path d="M20,62 L16.5,69 H23.5 Z M100,58 L96,67 H104 Z" fill="#ffffff"/>' +
+      '<path d="M6,80 H114" stroke="#7be3ff" stroke-width="1.6"/>' +
+      '<path d="M66,85 Q88,81 110,85" stroke="#7be3ff" stroke-width="1.2" fill="none" opacity=".8"/>' +
+      '<path d="M100,14 L101.5,18 L106,19 L101.5,20.5 L100,25 L98.5,20.5 L94,19 L98.5,18 Z" fill="#fff2c8"/>'
   };
   ART.castle = ART.globe = ART.mountain;
 
@@ -3103,6 +3117,8 @@
     coach: "M0,-13 Q2,-2 13,0 Q2,2 0,13 Q-2,2 -13,0 Q-2,-2 0,-13 Z",
     language: "M-12,-9 H12 V5 H-2 L-8,11 V5 H-12 Z",
     calendar: "M-11,-7 H11 V10 H-11 Z M-11,-2 H11 M-5,-12 V-5 M5,-12 V-5",
+    // the lodge: a little house with a steep roof and a door
+    lodge: "M-11,10 V-1 M11,10 V-1 M-14,1 L0,-12 L14,1 M-11,10 H11 M-3.5,10 V3 H3.5 V10",
     // the skate fitting shop: a figure skate (boot, blade with its toe pick curling up at the front)
     skate: "M-9,-11 V3 H8 Q12,3 12,0 Q12,-3 7,-4 L1,-6 V-11 Z M-12,9 H9 Q13,9 13,5 M-6,3 V9 M6,3 V9"
   };
@@ -3361,9 +3377,11 @@
   ];
 
   // An original, friendly shopkeeper drawn from the waist up (the counter hides the rest). outfit, when given, dresses them
-  // differently: { body } is drawn instead of the top and apron, { collar } over the neck (the coach's team jacket).
+  // differently: { body } is drawn instead of the top and apron, { collar } over the neck (the coach's team jacket),
+  // { look } is a face and hair of their own in place of the shop's usual shopkeeper, and { face } is drawn last, over
+  // the face (the lodge's innkeeper uses both).
   function keeperSVG(i, outfit) {
-    var k = KEEPERS[i % KEEPERS.length], p = PALETTE[i % PALETTE.length];
+    var k = (outfit && outfit.look) || KEEPERS[i % KEEPERS.length], p = PALETTE[i % PALETTE.length];
     var hairBack = "", hairFront = "", extra = "";
     if (k.style === "beanie") {
       hairBack = '<path d="M60,118 C56,150 64,170 74,176 L146,176 C156,170 164,150 160,118 Z" fill="' + k.hair + '"/>';
@@ -3400,7 +3418,7 @@
       '<g class="keeper-eyes"><ellipse cx="92" cy="115" rx="4.5" ry="5.5" fill="#1d1420"/><ellipse cx="128" cy="115" rx="4.5" ry="5.5" fill="#1d1420"/></g>' +
       '<ellipse cx="80" cy="132" rx="9" ry="5" fill="#ff7aa8" opacity=".45"/><ellipse cx="140" cy="132" rx="9" ry="5" fill="#ff7aa8" opacity=".45"/>' +
       '<path d="M98,134 Q110,146 122,134" fill="none" stroke="#5a2430" stroke-width="3.5" stroke-linecap="round"/>' +
-      hairFront + extra +
+      hairFront + extra + (outfit && outfit.face ? outfit.face : "") +
       "</svg>";
   }
 
@@ -3990,6 +4008,301 @@
       '<button type="button" class="int-back" id="intBack"><span aria-hidden="true">&larr;</span> Back to the village</button>' +
       cardBoardHTML(a) +
       '<div class="keeper"><p class="keeper-say">' + say + "</p>" + coachSVG(i) + "</div>" +
+    "</div>";
+  }
+
+  /* ====== LODGE LOBBY (Artifact 5's room) =============================================================
+     The lobby of Skate Lodge. The card with the "lodge" picture gets this room: log walls under a timber beam hung with
+     warm lights, a stone fireplace with the fire going (two soft blade guards hang from the mantel like stockings, and a
+     pair of skates warms on the hearth), an armchair with a blanket, and a big window onto a frozen pond under snowy
+     peaks, where three blade buddies and a skater glide about. The front desk is the counter (a bell, a passport with its
+     stamps, a mug of cocoa), and behind the innkeeper the room keys hang on their hooks.
+     The room is a 1600 x 1000 picture like the others. The desk, the key rack and the innkeeper are placed by .lodge-room
+     in style.css, so they stay together on every screen; tall screens see the left of the room, where the fire is. */
+
+  // A soft blade guard with an animal's face (a "blade buddy") lying on its blade, facing right. Its middle is at 0,0 and
+  // it is about 60 long. kind: "bunny", "bear" or "fox"; c1 is its colour and c2 the darker band.
+  function lodgeBuddy(kind, c1, c2) {
+    var ears = kind === "bunny"
+      ? '<ellipse cx="17" cy="-21" rx="3.6" ry="9.5" transform="rotate(-10 17 -21)" fill="' + c1 + '"/><ellipse cx="27" cy="-21" rx="3.6" ry="9.5" transform="rotate(10 27 -21)" fill="' + c1 + '"/>' +
+        '<ellipse cx="17" cy="-20" rx="1.5" ry="6" transform="rotate(-10 17 -20)" fill="#ff8fc8"/><ellipse cx="27" cy="-20" rx="1.5" ry="6" transform="rotate(10 27 -20)" fill="#ff8fc8"/>'
+      : kind === "bear"
+        ? '<circle cx="13" cy="-13" r="5" fill="' + c1 + '"/><circle cx="31" cy="-13" r="5" fill="' + c1 + '"/><circle cx="13" cy="-13" r="2.3" fill="' + c2 + '"/><circle cx="31" cy="-13" r="2.3" fill="' + c2 + '"/>'
+        : '<path d="M11,-9 L13,-25 L22,-14 Z M33,-9 L31,-25 L22,-14 Z" fill="' + c1 + '"/>';
+    return '<ellipse cx="0" cy="12" rx="30" ry="3.2" fill="#1f5f6f" opacity=".18"/>' +
+      '<path d="M-25,11 H25" stroke="#9aa3b8" stroke-width="1.8" stroke-linecap="round"/>' +
+      '<circle cx="-28" cy="-3" r="5.5" fill="' + (kind === "bunny" ? "#ffffff" : c2) + '"/>' +
+      '<rect x="-29" y="-9" width="58" height="19" rx="9.5" fill="' + c1 + '"/><rect x="-6" y="-9" width="6" height="19" fill="' + c2 + '" opacity=".75"/>' +
+      ears + '<circle cx="22" cy="-4" r="12.5" fill="' + c1 + '"/>' +
+      (kind === "fox" ? '<ellipse cx="23" cy="1" rx="7" ry="5" fill="#fff7ee"/>' : "") +
+      '<circle cx="17.5" cy="-5.5" r="1.7" fill="#1d1420"/><circle cx="27" cy="-5.5" r="1.7" fill="#1d1420"/>' +
+      '<ellipse cx="14.5" cy="-1" rx="2.4" ry="1.5" fill="#ff7aa8" opacity=".6"/><ellipse cx="30" cy="-1" rx="2.4" ry="1.5" fill="#ff7aa8" opacity=".6"/>' +
+      '<path d="M20.5,-1.5 Q22.3,.5 24,-1.5" fill="none" stroke="#5a2430" stroke-width="1.2" stroke-linecap="round"/>';
+  }
+
+  // A snowy pine with its foot at x,y, about 150 tall before k scales it. dark: the blue-green of a tree seen through
+  // the window. more: anything to hang on it (lights, a star), drawn in the tree's own measure.
+  function lodgePine(x, y, k, dark, more) {
+    var g = dark ? ["#2c5a66", "#234a56"] : ["#2f6b4f", "#24573f"];
+    return snAt(x, y, '<rect x="-5" y="-16" width="10" height="16" fill="#6b4a2c"/>' +
+      '<path d="M0,-150 L26,-104 H12 L36,-60 H16 L44,-14 H-44 L-16,-60 H-36 L-12,-104 H-26 Z" fill="' + g[0] + '"/>' +
+      '<path d="M0,-150 L-26,-104 H-12 L-36,-60 H-16 L-44,-14 H0 Z" fill="' + g[1] + '" opacity=".6"/>' +
+      '<path d="M0,-150 L15,-122 H5 L0,-114 L-6,-122 H-15 Z M-12,-104 H12 L22,-86 H10 L2,-78 L-8,-86 H-22 Z M-16,-60 H16 L26,-42 H12 L4,-34 L-6,-42 H-26 Z" fill="#f4f9ff"/>' +
+      (more || ""), " scale(" + k + ")");
+  }
+
+  // A row of warm bulbs along a wire that sags between x0 and x1 (both at height y, the lowest point drop below it)
+  function lodgeLights(x0, x1, y, drop, n, r) {
+    var out = '<path d="M' + x0 + "," + y + " Q" + f((x0 + x1) / 2) + "," + (y + drop * 2) + " " + x1 + "," + y + '" fill="none" stroke="#3a2a20" stroke-width="1.8"/>';
+    for (var k = 1; k <= n; k++) {
+      var t = k / (n + 1);
+      out += '<circle class="lg-bulb" style="animation-delay:-' + ((k * 0.37 + x0 * 0.013) % 2.6).toFixed(2) + 's" cx="' + f(x0 + (x1 - x0) * t) + '" cy="' + f(y + 4 * drop * t * (1 - t) + r * 0.6) +
+        '" r="' + r + '" fill="' + (k % 2 ? "#ffd36b" : "#fff2c8") + '"/>';
+    }
+    return out;
+  }
+
+  // The big window on the right: a frozen pond under snowy peaks with a grand hotel on the far shore, lights strung over
+  // the ice, three blade buddies and a skater gliding about (each one's resting place is in view, for reduced motion),
+  // and snow falling. Drawn in a box 508 wide and 350 tall (0,0 is the top left of the glass).
+  function lodgeWindowSVG() {
+    var W = 508, H = 350, flakes = "", corners = "", k;
+    for (k = 0; k < 30; k++) {
+      flakes += '<circle cx="' + ((k * 89 + 17) % W) + '" cy="' + ((k * 151 + 29) % H) + '" r="' + (1.8 + (k % 4) * 0.7).toFixed(1) +
+        '" style="animation-duration:' + (6 + (k % 5) * 1.2).toFixed(1) + "s;animation-delay:-" + ((k * 1.9) % 8).toFixed(1) + 's"/>';
+    }
+    // a little snow in the bottom corners of each pane
+    [[0, 163], [175, 333], [345, 508]].forEach(function (p) {
+      corners += '<path d="M' + p[0] + "," + H + " V" + (H - 24) + " Q" + (p[0] + 5) + "," + (H - 6) + " " + (p[0] + 26) + "," + H + " Z M" + p[1] + "," + H + " V" + (H - 24) + " Q" + (p[1] - 5) + "," + (H - 6) + " " + (p[1] - 26) + "," + H + ' Z"/>';
+    });
+    return '<g transform="translate(1066,140)">' +
+      '<defs><clipPath id="lgWin"><rect width="' + W + '" height="' + H + '"/></clipPath>' +
+        '<linearGradient id="lgSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9cc3ec"/><stop offset=".6" stop-color="#d3e4f5"/><stop offset="1" stop-color="#ffe4d4"/></linearGradient>' +
+        '<linearGradient id="lgIce" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9dfe8"/><stop offset="1" stop-color="#e2f7f9"/></linearGradient></defs>' +
+      '<rect x="-16" y="-16" width="' + (W + 32) + '" height="' + (H + 22) + '" rx="12" fill="#6b4524"/>' +
+      '<g clip-path="url(#lgWin)">' +
+        '<rect width="' + W + '" height="' + H + '" fill="url(#lgSky)"/>' +
+        // the glacier between two dark slopes, the last sun on its tops
+        '<path d="M140,196 L202,96 L234,120 L262,62 L300,108 L330,88 L384,196 Z" fill="#e3ecf8"/>' +
+        '<path d="M262,62 L300,108 L288,196 H246 Z" fill="#c8d6ec"/>' +
+        '<path d="M262,62 L277,86 L263,80 L250,90 Z M202,96 L214,116 L203,112 L192,120 Z M330,88 L341,110 L331,106 L321,112 Z" fill="#ffd9cf"/>' +
+        '<path d="M172,160 Q262,136 356,160 L368,196 H158 Z" fill="#ffffff"/>' +
+        '<path d="M0,56 L62,96 L132,152 L200,196 H0 Z" fill="#3f6e78"/><path d="M0,124 L92,164 L150,196 H0 Z" fill="#4f828c"/>' +
+        '<path d="M508,44 L440,92 L372,148 L312,196 H508 Z" fill="#366470"/><path d="M508,116 L420,160 L360,196 H508 Z" fill="#46787f"/>' +
+        // the far shore, with a grand hotel on it
+        '<rect x="0" y="190" width="' + W + '" height="10" fill="#f4f9ff"/>' +
+        '<rect x="296" y="170" width="54" height="22" fill="#f5e6c8"/><path d="M292,172 L304,160 H342 L354,172 Z" fill="#8a4a3a"/>' +
+        '<rect x="316" y="154" width="14" height="12" fill="#f5e6c8"/><path d="M313,156 L323,146 L333,156 Z" fill="#8a4a3a"/>' +
+        '<g fill="#ffd36b"><rect x="301" y="177" width="4" height="5"/><rect x="310" y="177" width="4" height="5"/><rect x="319" y="177" width="4" height="5"/><rect x="328" y="177" width="4" height="5"/><rect x="337" y="177" width="4" height="5"/><rect x="321" y="158" width="4" height="4"/></g>' +
+        // the pond: turquoise ice, a swept rink in the middle with lights strung across it
+        '<rect x="0" y="198" width="' + W + '" height="' + (H - 198) + '" fill="url(#lgIce)"/>' +
+        '<ellipse cx="254" cy="272" rx="236" ry="60" fill="#f1fcfd" opacity=".85"/><ellipse cx="254" cy="272" rx="236" ry="60" fill="none" stroke="#ffffff" stroke-width="8"/>' +
+        '<g fill="#ffffff" opacity=".6"><ellipse cx="170" cy="252" rx="70" ry="4"/><ellipse cx="350" cy="292" rx="84" ry="5"/></g>' +
+        '<path d="M96,250 V212 M412,250 V212" stroke="#6b4524" stroke-width="4" stroke-linecap="round"/>' +
+        lodgeLights(96, 412, 214, 18, 9, 3.2) +
+        '<g class="lg-glide c"><g transform="translate(300,238) scale(.36)">' + skaterOnIce("#e0457a", "#f1c7a5") + "</g></g>" +
+        '<g transform="translate(236,262) scale(.8)"><g class="lg-spin">' + lodgeBuddy("bear", "#e3b98a", "#c8955f") + "</g></g>" +
+        '<g class="lg-glide a"><g transform="translate(110,282)">' + lodgeBuddy("bunny", "#ffd9e2", "#f3b3c4") + "</g></g>" +
+        '<g class="lg-glide b"><g transform="translate(400,306) scale(-1.15,1.15)">' + lodgeBuddy("fox", "#ff9d4d", "#e67a2a") + "</g></g>" +
+        // the snow at our feet, and a pine on each side
+        '<path d="M0,334 Q130,314 254,332 T508,328 V' + H + ' H0 Z" fill="#ffffff"/>' +
+        lodgePine(30, H + 8, 1.05, true) + lodgePine(484, H + 10, 1.2, true) +
+        '<g class="lg-snow" fill="#fff">' + flakes + "</g>" +
+        '<g fill="#ffffff">' + corners + "</g>" +
+      "</g>" +
+      // the bars between the panes, the sill, and fairy lights along the top
+      '<path d="M169,0 V' + H + " M339,0 V" + H + '" stroke="#6b4524" stroke-width="12"/>' +
+      '<rect x="-28" y="' + H + '" width="' + (W + 56) + '" height="22" rx="6" fill="#8a5a30"/><rect x="-28" y="' + H + '" width="' + (W + 56) + '" height="6" rx="3" fill="#a8794a"/>' +
+      lodgeLights(-4, 169, 3, 13, 4, 3.6) + lodgeLights(169, 339, 3, 13, 4, 3.6) + lodgeLights(339, 512, 3, 13, 4, 3.6) +
+      "</g>";
+  }
+
+  // The stone fireplace on the left: a chimney breast of round stones up to the beam, a wreath, a timber mantel with a
+  // garland and a lantern, two soft guards hung from it like stockings, and the fire in its arch.
+  function lodgeFireplaceSVG() {
+    var stones = "", cols = ["#b4ada3", "#c7c0b5", "#a39c93", "#d3ccc0", "#99938c"], ws = [78, 96, 64, 88, 70, 102, 60], r, n, x, w, a;
+    for (r = 0; r < 16; r++) {
+      x = 76 - (r % 2 ? 36 : 0); n = r * 3;
+      while (x < 380) { w = ws[n % ws.length]; stones += '<rect x="' + x + '" y="' + (70 + r * 46) + '" width="' + w + '" height="40" rx="10" fill="' + cols[(r * 2 + n) % 5] + '"/>'; x += w + 6; n++; }
+    }
+    var wreath = "", greens = ["#2f6b4f", "#3a8a62", "#24573f"];
+    for (n = 0; n < 24; n++) { a = n * Math.PI / 12; wreath += '<circle cx="' + f(225 + Math.cos(a) * 62) + '" cy="' + f(404 + Math.sin(a) * 62) + '" r="17" fill="' + greens[n % 3] + '"/>'; }
+    for (n = 0; n < 8; n++) {
+      a = n * Math.PI / 4 + 0.3;
+      wreath += '<circle class="lg-bulb" style="animation-delay:-' + (n * 0.45).toFixed(2) + 's" cx="' + f(225 + Math.cos(a) * 62) + '" cy="' + f(404 + Math.sin(a) * 62) + '" r="5" fill="' + (n % 2 ? "#ffd36b" : "#fff2c8") + '"/>';
+    }
+    var box = "M140,800 V690 A85,85 0 0 1 310,690 V800 Z";
+    return '<defs><clipPath id="lgChim"><rect x="70" y="64" width="310" height="736"/></clipPath><clipPath id="lgBox"><path d="' + box + '"/></clipPath>' +
+        '<radialGradient id="lgFire" cx=".5" cy=".86" r=".72"><stop offset="0" stop-color="#ffd27a" stop-opacity=".95"/><stop offset=".5" stop-color="#ff8a3a" stop-opacity=".5"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient></defs>' +
+      '<rect x="380" y="64" width="16" height="716" fill="#000" opacity=".12"/>' +
+      '<rect x="70" y="64" width="310" height="736" fill="#7d766e"/><g clip-path="url(#lgChim)">' + stones + "</g>" +
+      // the wreath over the mantel, with its lights and a red bow
+      wreath +
+      '<path d="M225,470 L204,457 V483 Z M225,470 L246,457 V483 Z" fill="#c8402f"/><path d="M221,474 L213,497 M229,474 L237,497" stroke="#c8402f" stroke-width="5" stroke-linecap="round"/><circle cx="225" cy="470" r="6.5" fill="#a8352a"/>' +
+      // the fire: a dark arch, its glow, two logs, four flames and a few sparks
+      '<path d="M127,800 V690 A98,98 0 0 1 323,690 V800" fill="none" stroke="#d3ccc0" stroke-width="26" stroke-dasharray="36 5"/>' +
+      '<path d="' + box + '" fill="#241715"/>' +
+      '<g clip-path="url(#lgBox)"><ellipse class="lg-glow" cx="225" cy="770" rx="110" ry="150" fill="url(#lgFire)"/>' +
+        '<rect x="166" y="772" width="118" height="20" rx="10" fill="#5c3a1e" transform="rotate(-7 225 782)"/>' +
+        '<path class="lg-flame" d="M225,636 C250,674 286,716 273,762 C264,794 186,794 177,762 C164,716 200,674 225,636 Z" fill="#ff6a2a"/>' +
+        '<path class="lg-flame b" d="M201,686 C217,711 236,736 228,765 C222,787 180,787 175,765 C169,740 189,713 201,686 Z" fill="#ff9a2e"/>' +
+        '<path class="lg-flame c" d="M252,698 C264,719 281,742 273,767 C267,787 232,787 228,767 C224,746 242,721 252,698 Z" fill="#ffa93a"/>' +
+        '<path class="lg-flame d" d="M226,720 C236,737 251,752 245,771 C240,787 212,787 207,771 C203,754 216,737 226,720 Z" fill="#ffe08a"/>' +
+        '<rect x="168" y="776" width="114" height="20" rx="10" fill="#6b4524" transform="rotate(8 225 786)"/>' +
+        '<circle cx="171" cy="778" r="8" fill="#a8794a"/><circle cx="171" cy="778" r="4" fill="none" stroke="#6b4524" stroke-width="1.6"/>' +
+        '<g fill="#ffd36b"><circle class="lg-spark" cx="206" cy="700" r="2.4"/><circle class="lg-spark" cx="238" cy="676" r="2" style="animation-delay:-1.1s"/><circle class="lg-spark" cx="222" cy="660" r="1.8" style="animation-delay:-2.1s"/></g>' +
+      "</g>" +
+      // the mantel, what stands on it, and the garland along its front
+      '<rect x="60" y="576" width="330" height="9" fill="#000" opacity=".16"/>' +
+      '<path d="M88,576 h20 v10 q0,18 -20,22 Z M362,576 h-20 v10 q0,18 20,22 Z" fill="#5c3a1e"/>' +
+      '<rect x="50" y="548" width="350" height="28" rx="5" fill="#6b4524"/><rect x="50" y="548" width="350" height="7" rx="3.5" fill="#8a5a30"/>' +
+      '<circle cx="87" cy="528" r="46" fill="url(#lgLamp)"/><path d="M80,512 Q87,499 94,512" fill="none" stroke="#2b211c" stroke-width="3"/>' +
+      '<rect x="76" y="512" width="22" height="36" rx="4" fill="#ffe2a8" stroke="#2b211c" stroke-width="3.5"/><path d="M87,514 V546" stroke="#2b211c" stroke-width="2"/>' +
+      '<rect x="262" y="500" width="48" height="48" rx="4" fill="#eef4fb" stroke="#6b4524" stroke-width="5"/><path d="M267,543 L280,521 L288,532 L295,523 L305,543 Z" fill="#8ea9cc"/><path d="M280,521 L284,528 L280,526 L276,529 Z" fill="#ffffff"/>' +
+      '<path d="M58,566 Q140,606 225,572 Q310,606 392,566" fill="none" stroke="#2f6b4f" stroke-width="15" stroke-linecap="round"/>' +
+      '<path d="M58,566 Q140,606 225,572 Q310,606 392,566" fill="none" stroke="#3f8f68" stroke-width="5" stroke-dasharray="2 10" stroke-linecap="round"/>' +
+      [[99, 581], [141, 588], [183, 584], [267, 584], [309, 588], [351, 581]].map(function (b, i) {
+        return '<circle class="lg-bulb" style="animation-delay:-' + (i * 0.4).toFixed(1) + 's" cx="' + b[0] + '" cy="' + b[1] + '" r="4.6" fill="' + (i % 2 ? "#fff2c8" : "#ffd36b") + '"/>';
+      }).join("") +
+      '<g fill="#c8402f"><circle cx="120" cy="590" r="4"/><circle cx="127" cy="594" r="4"/><circle cx="288" cy="592" r="4"/><circle cx="295" cy="588" r="4"/></g>' +
+      // two soft guards hung from the mantel like stockings: a bunny and a strawberry
+      '<g class="lg-stock"><path d="M100,576 V590 M350,576 V592" stroke="#f2b83f" stroke-width="2"/>' +
+      '<ellipse cx="94" cy="596" rx="4" ry="10" transform="rotate(-10 94 596)" fill="#ffd9e2"/><ellipse cx="106" cy="596" rx="4" ry="10" transform="rotate(10 106 596)" fill="#ffd9e2"/>' +
+      '<rect x="87" y="606" width="26" height="72" rx="13" fill="#ffd9e2"/><rect x="87" y="642" width="26" height="6" fill="#f3b3c4"/><circle cx="100" cy="614" r="15" fill="#ffd9e2"/>' +
+      '<circle cx="95" cy="613" r="1.8" fill="#1d1420"/><circle cx="105" cy="613" r="1.8" fill="#1d1420"/><ellipse cx="91" cy="618" rx="2.6" ry="1.6" fill="#ff7aa8" opacity=".6"/><ellipse cx="109" cy="618" rx="2.6" ry="1.6" fill="#ff7aa8" opacity=".6"/>' +
+      '<path d="M98,618 Q100,620 102,618" fill="none" stroke="#5a2430" stroke-width="1.2" stroke-linecap="round"/>' +
+      '<rect x="337" y="600" width="26" height="78" rx="13" fill="#e0457a"/>' +
+      '<g fill="#ffd36b"><ellipse cx="344" cy="640" rx="1.4" ry="2.2"/><ellipse cx="354" cy="648" rx="1.4" ry="2.2"/><ellipse cx="346" cy="660" rx="1.4" ry="2.2"/><ellipse cx="356" cy="668" rx="1.4" ry="2.2"/></g>' +
+      '<path d="M350,606 L339,595 L348,598 L350,588 L352,598 L361,595 Z" fill="#2f9a6a"/>' +
+      '<circle cx="345" cy="618" r="1.8" fill="#1d1420"/><circle cx="355" cy="618" r="1.8" fill="#1d1420"/><ellipse cx="341" cy="623" rx="2.6" ry="1.6" fill="#ffd9e2" opacity=".7"/><ellipse cx="359" cy="623" rx="2.6" ry="1.6" fill="#ffd9e2" opacity=".7"/>' +
+      '<path d="M348,623 Q350,625 352,623" fill="none" stroke="#5a2430" stroke-width="1.2" stroke-linecap="round"/></g>';
+  }
+
+  // The whole lobby: the log wall and its beam, the window, the fireplace, the lights and two lanterns, then the floor
+  // with its rug, the skates warming by the fire, a basket of logs, an armchair, a lamp on a side table, and a little
+  // tree by the desk.
+  function lodgeRoomSVG() {
+    var seams = "", shine = "", joists = "", lights = "", planks = "", y, x, n;
+    for (y = 126; y < 780; y += 62) { seams += "M0," + y + " H1600 "; shine += "M0," + (y + 6) + " H1600 "; }
+    for (x = 20; x < 1600; x += 160) joists += '<rect x="' + x + '" y="64" width="26" height="16" fill="#5c3a1e"/>';
+    for (x = 0; x < 1600; x += 200) lights += lodgeLights(x, x + 200, 72, 15, 4, 5.5);
+    for (n = -16; n <= 16; n++) planks += "M" + (800 + n * 62) + ",800 L" + (800 + n * 130) + ",1000 ";
+    var lantern = function (lx) {
+      return '<circle cx="' + lx + '" cy="122" r="150" fill="url(#lgLamp)"/><path d="M' + lx + ',64 V90" stroke="#2b211c" stroke-width="3"/>' +
+        '<path d="M' + (lx - 14) + ",90 H" + (lx + 14) + " L" + (lx + 24) + ",102 H" + (lx - 24) + ' Z" fill="#2b211c"/>' +
+        '<rect x="' + (lx - 20) + '" y="102" width="40" height="44" rx="4" fill="#ffe2a8" stroke="#2b211c" stroke-width="4"/>' +
+        '<path d="M' + (lx - 7) + ",102 V146 M" + (lx + 7) + ',102 V146" stroke="#2b211c" stroke-width="2"/><rect x="' + (lx - 24) + '" y="144" width="48" height="6" rx="3" fill="#2b211c"/>';
+    };
+    var diamonds = [300, 410, 520, 630, 740].map(function (cx) {
+      return '<path d="M' + cx + ",902 L" + (cx + 32) + ",922 L" + cx + ",942 L" + (cx - 32) + ',922 Z" fill="#2f7f8f" stroke="#fbe9d0" stroke-width="2.5"/>';
+    }).join("");
+    var treeLights = [[-10, -40], [14, -30], [-2, -62], [10, -80], [-6, -98], [4, -120]].map(function (b, i) {
+      return '<circle class="lg-bulb" style="animation-delay:-' + (i * 0.5).toFixed(1) + 's" cx="' + b[0] + '" cy="' + b[1] + '" r="4.4" fill="' + (i % 2 ? "#ff8fc8" : "#ffd36b") + '"/>';
+    }).join("") + '<path d="M0,-170 L4.4,-158 L17,-157 L7.3,-149 L10.6,-137 L0,-144 L-10.6,-137 L-7.3,-149 L-17,-157 L-4.4,-158 Z" fill="#f2b83f"/>';
+    return "<defs>" +
+        '<radialGradient id="lgLamp" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe2a8" stop-opacity=".6"/><stop offset="1" stop-color="#ffe2a8" stop-opacity="0"/></radialGradient>' +
+        '<radialGradient id="lgHearth" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffb45a" stop-opacity=".5"/><stop offset="1" stop-color="#ffb45a" stop-opacity="0"/></radialGradient>' +
+      "</defs>" +
+      // the log wall and the ceiling beam
+      '<rect width="1600" height="1000" fill="#c48e58"/>' +
+      '<path d="' + seams + '" stroke="#9a6a3e" stroke-width="5"/><path d="' + shine + '" stroke="#dba86f" stroke-width="3" opacity=".6"/>' +
+      '<rect x="0" y="0" width="1600" height="64" fill="#6b4524"/><rect x="0" y="58" width="1600" height="8" fill="#54341a"/>' + joists +
+      lodgeWindowSVG() +
+      lodgeFireplaceSVG() +
+      lights + lantern(470) + lantern(930) +
+      // the floor, the glow of the fire on it, the hearth stone and the rug
+      '<rect x="0" y="780" width="1600" height="20" fill="#8a5a30"/><rect x="0" y="780" width="1600" height="4" fill="#6b4524"/>' +
+      '<rect x="0" y="800" width="1600" height="200" fill="#7d5433"/><path d="' + planks + '" stroke="#68432a" stroke-width="2"/><rect x="0" y="800" width="1600" height="12" fill="#000" opacity=".12"/>' +
+      '<ellipse class="lg-glow" cx="225" cy="826" rx="330" ry="110" fill="url(#lgHearth)"/>' +
+      '<rect x="96" y="800" width="258" height="22" rx="4" fill="#a39c93"/><rect x="96" y="800" width="258" height="6" rx="3" fill="#c7c0b5"/>' +
+      '<path d="M140,852 H880 L990,992 H40 Z" fill="#9c3b34"/><path d="M172,866 H852 L944,978 H86 Z" fill="none" stroke="#fbe9d0" stroke-width="5"/>' + diamonds +
+      // a pair of skates warming on the hearth
+      '<g transform="translate(150,822) scale(1.1)">' + windowSkate() + '</g><g transform="translate(332,826) scale(-1.05,1.05)">' + windowSkate() + "</g>" +
+      // the armchair: teal like the shop outside, a checked blanket over one arm, and a bunny buddy napping on the seat
+      '<path d="M362,772 H440 L431,836 H371 Z" fill="#b98a52"/><path d="M364,788 H438 M367,806 H435 M370,822 H432" stroke="#8a5a30" stroke-width="3"/><rect x="358" y="766" width="86" height="10" rx="5" fill="#8a5a30"/>' +
+      [[381, 756], [403, 750], [423, 757]].map(function (c) { return '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="13" fill="#a8794a"/><circle cx="' + c[0] + '" cy="' + c[1] + '" r="7" fill="none" stroke="#6b4524" stroke-width="2"/>'; }).join("") +
+      '<g transform="translate(470,712)">' +
+        '<ellipse cx="110" cy="238" rx="118" ry="11" fill="#000" opacity=".2"/>' +
+        '<rect x="26" y="212" width="14" height="28" rx="3" fill="#5c3a1e"/><rect x="180" y="212" width="14" height="28" rx="3" fill="#5c3a1e"/>' +
+        '<path d="M30,220 V58 Q30,4 84,0 H136 Q190,4 190,58 V220 Z" fill="#2f7f8f"/><path d="M46,206 V62 Q46,22 88,18 H132 Q174,22 174,62 V206 Z" fill="#3a93a4"/>' +
+        '<g fill="#1f5f6f"><circle cx="82" cy="76" r="4"/><circle cx="110" cy="58" r="4"/><circle cx="138" cy="76" r="4"/><circle cx="96" cy="106" r="4"/><circle cx="124" cy="106" r="4"/></g>' +
+        '<rect x="44" y="138" width="132" height="52" rx="16" fill="#46a3b4"/>' +
+        '<rect x="0" y="100" width="52" height="124" rx="24" fill="#277180"/><rect x="168" y="100" width="52" height="124" rx="24" fill="#277180"/>' +
+        '<rect x="38" y="184" width="144" height="40" rx="10" fill="#266a78"/>' +
+        '<path d="M162,98 Q194,84 226,98 V176 Q194,186 162,176 Z" fill="#c8402f"/>' +
+        '<path d="M178,92 V180 M194,88 V182 M210,92 V180 M162,118 H226 M162,140 H226 M162,160 H226" stroke="#fbe9d0" stroke-width="3" opacity=".8"/>' +
+        '<path d="M166,178 v10 M176,180 v10 M186,182 v10 M196,182 v10 M206,182 v10 M216,180 v10 M224,178 v10" stroke="#c8402f" stroke-width="3" stroke-linecap="round"/>' +
+        '<g class="lg-nap" transform="translate(106,150) scale(1.5)">' + lodgeBuddy("bunny", "#ffd9e2", "#f3b3c4") + "</g>" +
+      "</g>" +
+      // a lamp on a side table
+      '<g transform="translate(62,0)"><circle cx="670" cy="752" r="120" fill="url(#lgLamp)"/><path d="M640,772 L652,722 H688 L700,772 Z" fill="#fbe9d0"/>' +
+      '<rect x="667" y="772" width="6" height="56" fill="#c48a1e"/><ellipse cx="670" cy="829" rx="16" ry="5" fill="#c48a1e"/>' +
+      '<rect x="664" y="840" width="12" height="100" fill="#6b4524"/><ellipse cx="670" cy="942" rx="34" ry="7" fill="#5c3a1e"/><rect x="622" y="830" width="96" height="12" rx="6" fill="#8a5a30"/></g>' +
+      // a little tree in a pot, with lights and a star, standing by the end of the desk
+      '<ellipse cx="852" cy="912" rx="40" ry="7" fill="#000" opacity=".2"/>' +
+      lodgePine(852, 896, 1, false, treeLights + '<path d="M-17,-8 H17 L13,16 H-13 Z" fill="#c0532a"/><rect x="-19" y="-12" width="38" height="8" rx="3" fill="#d9773a"/>');
+  }
+
+  // The key rack behind the desk: brass hooks on a timber board, most with a room key and its coloured tag (the empty hooks
+  // belong to guests who are out skating).
+  function lodgeRackSVG() {
+    var out = "", tags = ["#2f7f8f", "#c8402f", "#fbe9d0", "#ffd36b", "#8f6bd6"], r, c, x, y;
+    for (r = 0; r < 2; r++) for (c = 0; c < 9; c++) {
+      x = f(38 + c * 49.25); y = 44 + r * 60;
+      out += '<circle cx="' + x + '" cy="' + y + '" r="5" fill="#f2b83f"/><circle cx="' + x + '" cy="' + y + '" r="2" fill="#c48a1e"/>';
+      if ((r * 9 + c) % 4 === 2) continue;
+      out += '<ellipse cx="' + f(x - 9) + '" cy="' + (y + 27) + '" rx="6" ry="10" transform="rotate(16 ' + f(x - 9) + " " + (y + 27) + ')" fill="' + tags[(r * 2 + c) % 5] + '" stroke="#5c3a1e" stroke-width="1.2"/>' +
+        '<circle cx="' + x + '" cy="' + (y + 11) + '" r="6.5" fill="none" stroke="#c48a1e" stroke-width="2.6"/>' +
+        '<rect x="' + f(x - 2) + '" y="' + (y + 17) + '" width="4" height="22" rx="1.5" fill="#f2b83f"/>' +
+        '<path d="M' + f(x + 2) + "," + (y + 30) + " h6 v4 h-6 Z M" + f(x + 2) + "," + (y + 36) + ' h4 v3 h-4 Z" fill="#f2b83f"/>';
+    }
+    return '<svg class="lodge-rack" viewBox="0 0 470 172" aria-hidden="true">' +
+      '<rect x="4" y="6" width="462" height="160" rx="12" fill="#7a4f2a" stroke="#5c3a1e" stroke-width="6"/>' +
+      '<rect x="15" y="17" width="440" height="138" rx="7" fill="none" stroke="#8f6238" stroke-width="2"/>' + out + "</svg>";
+  }
+
+  // The innkeeper: silver curls and gold glasses, a green sweater with a zigzag band, a cream roll neck, a room key on a
+  // gold ribbon, and the shop's little lodge glowing on the chest.
+  var LODGE_HOST = { skin: "#c98d62", hair: "#e6e0d8", top: "#2f6b4f", style: "curly", hat: "" };
+  function lodgeKeeperSVG(i) {
+    var p = PALETTE[i % PALETTE.length];
+    return keeperSVG(i, {
+      look: LODGE_HOST,
+      face: '<g fill="none" stroke="#f2b83f" stroke-width="3"><circle cx="92" cy="114" r="11"/><circle cx="128" cy="114" r="11"/><path d="M103,114 H117"/></g>',
+      body:
+        '<path d="M22,280 C22,206 58,184 110,184 C162,184 198,206 198,280 Z" fill="#2f6b4f"/>' +
+        '<path d="M38,250 L50,238 L62,250 L74,238 L86,250 L98,238 L110,250 L122,238 L134,250 L146,238 L158,250 L170,238 L182,250" fill="none" stroke="#fbe9d0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>' +
+        '<path d="M34,264 H186" stroke="#e0457a" stroke-width="4.5" stroke-dasharray=".1 11.6" stroke-linecap="round"/>' +
+        '<path d="M95,192 Q110,226 125,192" fill="none" stroke="#ffd36b" stroke-width="3"/>' +
+        '<circle cx="110" cy="213" r="5.5" fill="none" stroke="#f2b83f" stroke-width="3"/><rect x="108.5" y="218" width="3" height="14" fill="#f2b83f"/><path d="M111.5,225 h5 v3 h-5 Z M111.5,229.5 h4 v2.5 h-4 Z" fill="#f2b83f"/>' +
+        '<g transform="translate(158,214) scale(.62)" filter="url(#fNeon)"><path d="' + NEON.lodge + '" fill="none" stroke="' + p.neon + '" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g>',
+      collar: '<path d="M86,188 Q110,206 134,188" fill="none" stroke="#fbe9d0" stroke-width="13" stroke-linecap="round"/>'
+    });
+  }
+
+  function lodgeInteriorHTML(a, i) {
+    var p = PALETTE[i % PALETTE.length], done = a.status === "done";
+    var say = done ? "Welcome back to Skate Lodge! Your key is ready." : "Welcome to Skate Lodge! The plan is on the board.";
+    return '<div class="int-wall lodge-room" style="--wall:' + p.wall + ";--neon:" + p.neon + ";--awn:" + p.awn + '">' +
+      '<svg class="int-decor" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + lodgeRoomSVG() + "</svg>" +
+      '<button type="button" class="int-back" id="intBack"><span aria-hidden="true">&larr;</span> Back to the village</button>' +
+      cardBoardHTML(a) +
+      '<div class="keeper">' + lodgeRackSVG() + '<p class="keeper-say">' + say + "</p>" + lodgeKeeperSVG(i) + "</div>" +
+      // the front desk: a bell, an ink pad with its stamp beside an open passport, and a mug of cocoa
+      '<div class="counter" aria-hidden="true">' +
+        '<svg class="desk-bell" viewBox="0 0 60 44"><path d="M8,36 Q8,10 30,10 Q52,10 52,36 Z" fill="#f2b83f"/><rect x="2" y="36" width="56" height="7" rx="3" fill="#c48a1e"/><circle cx="30" cy="7" r="5" fill="#f2b83f"/></svg>' +
+        '<svg class="desk-pass" viewBox="0 0 150 46">' +
+          '<rect x="2" y="31" width="44" height="14" rx="4" fill="#3a2a40"/><rect x="7" y="33" width="34" height="6" rx="2" fill="#c8402f"/>' +
+          '<rect x="12" y="22" width="24" height="10" rx="2" fill="#8a5a30"/><rect x="20" y="13" width="8" height="10" fill="#a8794a"/><circle cx="24" cy="9" r="8" fill="#c0532a"/><circle cx="21.5" cy="6.5" r="2.4" fill="#fff" opacity=".35"/>' +
+          '<path d="M52,42 L98,45 L146,42" fill="none" stroke="#1f5f6f" stroke-width="5" stroke-linecap="round"/>' +
+          '<path d="M54,40 L61,14 L98,12 L98,43 Z" fill="#fffaf0" stroke="#d9cbb0" stroke-width="1.5" stroke-linejoin="round"/>' +
+          '<path d="M98,12 L135,14 L143,40 L98,43 Z" fill="#fff6e6" stroke="#d9cbb0" stroke-width="1.5" stroke-linejoin="round"/>' +
+          '<rect x="66" y="18" width="12" height="13" rx="1.5" fill="#bcd6ec"/><path d="M82,20 H93 M82,25 H93 M64,36 H93" stroke="#c9d2e3" stroke-width="2" stroke-linecap="round"/>' +
+          '<circle cx="118" cy="26" r="9" fill="none" stroke="#c8402f" stroke-width="2.2"/><path d="M118,21 L119.5,24.6 L123.3,24.9 L120.4,27.4 L121.3,31.2 L118,29.2 L114.7,31.2 L115.6,27.4 L112.7,24.9 L116.5,24.6 Z" fill="#c8402f"/>' +
+          '<rect x="103" y="32" width="13" height="8" rx="1.5" fill="none" stroke="#2f7f8f" stroke-width="1.8" transform="rotate(-8 109 36)"/>' +
+        "</svg>" +
+        '<svg class="desk-mug" viewBox="0 0 60 70"><path class="steam" d="M22,20 Q16,12 22,4 M34,20 Q28,12 34,4" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="8" y="26" width="36" height="40" rx="7" fill="#c8402f"/><path d="M44,34 Q56,34 56,46 Q56,56 44,56" stroke="#c8402f" stroke-width="6" fill="none"/><rect x="12" y="24" width="28" height="7" rx="3.5" fill="#6b3a22"/><rect x="16" y="22" width="9" height="6" rx="2.5" fill="#fff"/><rect x="27" y="23" width="8" height="6" rx="2.5" fill="#fff"/></svg>' +
+      "</div>" +
     "</div>";
   }
 
@@ -4796,7 +5109,8 @@
     var s = SHOPS[i];
     if (!s || shopState.busy || shopState.open === i) return;
     var box = $("interior");
-    box.innerHTML = s.fit ? fitInteriorHTML(s) : s.a.art === "coach" ? coachInteriorHTML(s.a, s.ai) : s.a.art === "language" ? snowInteriorHTML(s.a, s.ai) : interiorHTML(s.a, s.ai);
+    box.innerHTML = s.fit ? fitInteriorHTML(s) : s.a.art === "coach" ? coachInteriorHTML(s.a, s.ai) : s.a.art === "language" ? snowInteriorHTML(s.a, s.ai) :
+      s.a.art === "lodge" ? lodgeInteriorHTML(s.a, s.ai) : interiorHTML(s.a, s.ai);
     if (s.fit) safely("board tabs", function () { wireTabs(box, tab || "about"); });
     $("intBack").addEventListener("click", function () { leaveShop(true); });
     shopState.open = i;

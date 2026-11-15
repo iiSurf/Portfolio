@@ -644,3 +644,31 @@ What I asked the AI for, what changed, and what I decided. Newest entries go at 
 - Artifact 5 has `shopName: "Skate Lodge"`. Its status is still "idea", so its window and its inside are unchanged.
 - The stylesheet and scripts are at `?v=20261114b`.
 - Checked: the page loads and the five signs read Skate Fitting, MySkate, MySkate Coach, Articulate, Skate Lodge.
+
+---
+
+## 2026-11-14 · Inside Artifact 5: the Skate Lodge lobby
+
+### What I asked for
+
+- Artifact 1 has the skate fitting shop inside, Artifact 2 a coffee shop, Artifact 3 the coaches' room, and Artifact 4 a snowboard shop. Artifact 5 needed a room of its own. Claude suggested a lodge lobby (a fireplace, a front desk with a passport and keys, and a window onto a frozen pond), and I said yes.
+
+### What changed
+
+- Artifact 5's shop now opens into the lobby of Skate Lodge (`lodgeInteriorHTML` and the `lodge...` drawing functions in `script.js`, `.lodge-room` in `style.css`):
+  - Log walls under a timber beam with warm string lights and two iron lanterns.
+  - A stone fireplace on the left with the fire going, a wreath, a mantel with a garland, and two soft blade guards (a bunny and a strawberry) hung from it like stockings. A pair of skates warms on the hearth, beside a basket of logs.
+  - A teal armchair with a checked blanket and a bunny blade buddy napping on it, a lamp on a side table, and a little tree in a pot.
+  - A big window on the right onto a frozen pond under snowy peaks, with a grand hotel on the far shore. Three blade buddies and a skater glide about, and snow falls.
+  - The front desk is the counter: a bell, an ink pad and stamp beside an open passport, a mug of cocoa, and a brass "Front desk" plate. Behind the innkeeper the room keys hang on a rack; the empty hooks belong to guests who are out skating.
+  - The innkeeper is new: silver curls, gold glasses, a green sweater, and a room key on a ribbon. Artifact 5's usual shopkeeper has the same face as the customer in the snowboard shop, so the lodge got its own (`keeperSVG` now takes a `look` and a `face`).
+- A card picks this room with `art: "lodge"`, the same way `"coach"` and `"language"` pick theirs. Artifact 5's card changed from `"calendar"` to `"lodge"`, which also gives its shop window a little lodge picture and puts a small house in lights over the door. `cards.js` explains this.
+- Tall screens (phones and tablets held upright) see the left of the room, where the fire is, with the desk on the right. The other rooms show their middle there, but the middle of this one would be hidden by the board.
+- The stylesheet and scripts are at `?v=20261114c`.
+
+### Checked
+
+- Opened straight from `#artifact-5` in headless Chrome with no page errors at 1920 by 1080, 1440 by 900, 1024 by 768, 820 by 1180, 390 by 844, 360 by 640, and 844 by 390.
+- With reduced motion on, nothing moves, and the three buddies and the skater rest where they can be seen.
+- The other four shops still open with no errors, and the street shows the lodge picture in Artifact 5's window.
+- Not checked: a real phone, Safari, or Firefox. The fire, the lights, the snow, and the pond add more movement than the other rooms have, so it should be tried on my phone before I rely on it.
