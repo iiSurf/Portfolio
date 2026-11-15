@@ -672,3 +672,22 @@ What I asked the AI for, what changed, and what I decided. Newest entries go at 
 - With reduced motion on, nothing moves, and the three buddies and the skater rest where they can be seen.
 - The other four shops still open with no errors, and the street shows the lodge picture in Artifact 5's window.
 - Not checked: a real phone, Safari, or Firefox. The fire, the lights, the snow, and the pond add more movement than the other rooms have, so it should be tried on my phone before I rely on it.
+
+---
+
+## 2026-11-15 · The lodge's innkeeper looks like Daniel O'Shea
+
+### What I asked for
+
+- Change the innkeeper in the lodge lobby to be like Daniel O'Shea, the U.S. pair skater.
+
+### What changed
+
+- The innkeeper is now a man with a shaved head, a short brown beard, blue eyes, and a grin, in place of the silver-haired innkeeper with glasses. The look follows the captioned photo of him at the 2025 World Championships on Wikipedia. The green sweater, the roll neck, and the key on its ribbon stay.
+- It is a simple cartoon in the same style as the other shopkeepers, and his name is not written anywhere on the site.
+- `keeperSVG` in `script.js` gained a "shaved" hair style and an optional eye colour for this.
+
+### Checked
+
+- The lobby at 1440 by 900 and 390 by 844 with no page errors, and the other shops still open.
+- Not checked: a real phone, Safari, or Firefox.

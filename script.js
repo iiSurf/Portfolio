@@ -3398,6 +3398,8 @@
     } else if (k.style === "glasses") {
       hairFront = '<path d="M62,108 C58,60 162,60 158,108 C146,90 124,84 104,88 C86,90 70,96 62,108 Z" fill="' + k.hair + '"/>';
       extra = '<g fill="none" stroke="#f2b83f" stroke-width="3"><circle cx="92" cy="114" r="11"/><circle cx="128" cy="114" r="11"/><path d="M103,114 H117"/></g>';
+    } else if (k.style === "shaved") {
+      // a shaved head: no hair to draw (a beard, if any, comes with the outfit's face)
     } else {
       hairBack = '<path d="M60,110 C54,160 62,186 70,196 L150,196 C158,186 166,160 160,110 Z" fill="' + k.hair + '"/>';
       hairFront = '<path d="M62,110 C58,62 162,62 158,110 C150,92 128,82 110,84 C92,82 70,92 62,110 Z" fill="' + k.hair + '"/>';
@@ -3415,7 +3417,7 @@
       (outfit && outfit.collar ? outfit.collar : "") +
       '<circle cx="62" cy="118" r="10" fill="' + k.skin + '"/><circle cx="158" cy="118" r="10" fill="' + k.skin + '"/>' +
       '<circle cx="110" cy="112" r="49" fill="' + k.skin + '"/>' +
-      '<g class="keeper-eyes"><ellipse cx="92" cy="115" rx="4.5" ry="5.5" fill="#1d1420"/><ellipse cx="128" cy="115" rx="4.5" ry="5.5" fill="#1d1420"/></g>' +
+      '<g class="keeper-eyes" fill="' + (k.eyes || "#1d1420") + '"><ellipse cx="92" cy="115" rx="4.5" ry="5.5"/><ellipse cx="128" cy="115" rx="4.5" ry="5.5"/></g>' +
       '<ellipse cx="80" cy="132" rx="9" ry="5" fill="#ff7aa8" opacity=".45"/><ellipse cx="140" cy="132" rx="9" ry="5" fill="#ff7aa8" opacity=".45"/>' +
       '<path d="M98,134 Q110,146 122,134" fill="none" stroke="#5a2430" stroke-width="3.5" stroke-linecap="round"/>' +
       hairFront + extra + (outfit && outfit.face ? outfit.face : "") +
@@ -4261,14 +4263,20 @@
       '<rect x="15" y="17" width="440" height="138" rx="7" fill="none" stroke="#8f6238" stroke-width="2"/>' + out + "</svg>";
   }
 
-  // The innkeeper: silver curls and gold glasses, a green sweater with a zigzag band, a cream roll neck, a room key on a
-  // gold ribbon, and the shop's little lodge glowing on the chest.
-  var LODGE_HOST = { skin: "#c98d62", hair: "#e6e0d8", top: "#2f6b4f", style: "curly", hat: "" };
+  // The innkeeper, drawn after the pair skater Daniel O'Shea at the owner's request (his name is not shown anywhere): a
+  // shaved head, a short brown beard, and blue eyes. He wears a green sweater with a zigzag band, a cream roll neck, a room
+  // key on a gold ribbon, and the shop's little lodge glowing on the chest.
+  var LODGE_HOST = { skin: "#f2caa8", hair: "#5a3a26", top: "#2f6b4f", style: "shaved", hat: "", eyes: "#2a5a9c" };
   function lodgeKeeperSVG(i) {
     var p = PALETTE[i % PALETTE.length];
     return keeperSVG(i, {
       look: LODGE_HOST,
-      face: '<g fill="none" stroke="#f2b83f" stroke-width="3"><circle cx="92" cy="114" r="11"/><circle cx="128" cy="114" r="11"/><path d="M103,114 H117"/></g>',
+      // the light on his head, his eyebrows, the beard (it runs from ear to ear, with a moustache), and a grin in it
+      face:
+        '<ellipse cx="94" cy="80" rx="15" ry="8" transform="rotate(-24 94 80)" fill="#fff" opacity=".28"/>' +
+        '<path d="M82,103 Q92,97 102,103 M118,103 Q128,97 138,103" fill="none" stroke="' + LODGE_HOST.hair + '" stroke-width="4" stroke-linecap="round"/>' +
+        '<path d="M62,114 C65,127 73,135 86,134 C96,133 102,126 110,126 C118,126 124,133 134,134 C147,135 155,127 158,114 C162,142 140,165 110,165 C80,165 58,142 62,114 Z" fill="' + LODGE_HOST.hair + '"/>' +
+        '<path d="M97,140 Q110,155 123,140 Q110,145 97,140 Z" fill="#fff" stroke="#3a2418" stroke-width="1.4" stroke-linejoin="round"/>',
       body:
         '<path d="M22,280 C22,206 58,184 110,184 C162,184 198,206 198,280 Z" fill="#2f6b4f"/>' +
         '<path d="M38,250 L50,238 L62,250 L74,238 L86,250 L98,238 L110,250 L122,238 L134,250 L146,238 L158,250 L170,238 L182,250" fill="none" stroke="#fbe9d0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>' +
