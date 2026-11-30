@@ -188,18 +188,22 @@ window.ARTIFACTS = [
   },
   {
     number: 5,
-    status: "idea",
+    status: "done",
     title: "Skate Lodge",
     shopName: "Skate Lodge",
-    link: "https://github.com/iiSurf/Skate-Lodge",
-    linkLabel: "See the plan on GitHub",
+    link: "https://skate-lodge.vercel.app/",
+    linkLabel: "Open Skate Lodge",
     reflection:
-      "In progress, and so far a plan, not an app. Skate Lodge is my moonshot: a platform for figure skaters, their coaches and their clubs, grown out of MySkate. " +
-      "It has four parts: accounts and clubs with a coach view; Jump Lab, where you film a jump and get air time, height and rotations from the video; " +
-      "a game played off the ice (collectibles earned from sessions, a passport of stamps from the rinks you visit, and a pond of your own to decorate); " +
-      "and the AI coach from Artifact 3. " +
-      "This week I planned it with Claude Code and wrote every decision down in ROADMAP.md, keeping what I decided apart from what Claude only suggested, " +
-      "and I started the log. Next I will test Jump Lab on real clips of my own jumps.",
+      "In progress, and live: the first three build phases are on the site. Skate Lodge is my moonshot: a platform for figure skaters, their coaches and their clubs, grown out of MySkate. " +
+      "Live now: twelve rinks around Puget Sound on one page (reading their calendars by itself comes later); " +
+      "Jump Lab, which tracks the body in a 60-frame clip on your phone and estimates a jump's turns; a practice log; " +
+      "and accounts with two-step sign-in, a rink passport stamped by checking in, and XP, levels and badges worked out by the server and shown on a kiss and cry scoreboard after each session. " +
+      "Sign-ups are by invite while I test, so the rinks, Jump Lab and the practice log work without an account. " +
+      "On clips I filmed from the stands at an event (other skaters, so numbers only), Jump Lab found the body in 99% of frames, kept the skeleton on the skater in mid-air, " +
+      "and ran at 56 ms a frame on my iPhone. In a four-minute program it flagged 17 moments: 7 were jumps, 3 couldn't be judged, and 7 weren't. " +
+      "Its turn counts aren't checked against known answers yet. " +
+      "I learned that rules about accounts and where people are belong in the database, with tests that try to break them, not only in the page. " +
+      "Next: clubs, coaches and jump cards. The plan and every change are on GitHub at github.com/iiSurf/Skate-Lodge.",
     art: "lodge",
   },
 ];

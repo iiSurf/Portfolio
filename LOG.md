@@ -691,3 +691,23 @@ What I asked the AI for, what changed, and what I decided. Newest entries go at 
 
 - The lobby at 1440 by 900 and 390 by 844 with no page errors, and the other shops still open.
 - Not checked: a real phone, Safari, or Firefox.
+
+---
+
+## 2026-11-30 · Artifact 5's card shows Skate Lodge live
+
+### What I asked for
+
+- Update the Artifact 5 card with Skate Lodge's progress, and link it to the live site so my instructor can open it and see how it's going.
+
+### What changed
+
+- `cards.js`: Artifact 5's `link` is now the live site, https://skate-lodge.vercel.app/, with the label "Open Skate Lodge" (it was the plan on GitHub). The reflection says what is live after the first three build phases (the rinks page, Jump Lab, the practice log, and accounts with the passport, XP and badges), that sign-ups are by invite for now, and the Jump Lab results from the clips I filmed from the stands (numbers only, because they show other skaters). The GitHub address is named in the text, since the card has one link.
+- Its `status` is now `"done"`, so the shop says "Try it · Open" and the board says "Reflection", like Articulate's card, which also lists what's left. The reflection opens with "In progress".
+- The stylesheet and scripts are at `?v=20261130a`, so browsers fetch the new card.
+- `index.html`: the village's intro said "The others hold my project ideas for now", out of date since Artifacts 2 to 4 were finished. It now says "The others hold my projects, each with a link to try it."
+
+### Checked
+
+- At phone width (375 by 812) in the in-app browser: the board shows "Open", the button, and the reflection; the button opens https://skate-lodge.vercel.app/ in a new tab; the street shows "Try it · Open" with the lodge picture in the window. No page errors.
+- Not checked: Safari, Firefox, or a real phone.
