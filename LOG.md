@@ -711,3 +711,27 @@ What I asked the AI for, what changed, and what I decided. Newest entries go at 
 
 - At phone width (375 by 812) in the in-app browser: the board shows "Open", the button, and the reflection; the button opens https://skate-lodge.vercel.app/ in a new tab; the street shows "Try it · Open" with the lodge picture in the window. No page errors.
 - Not checked: Safari, Firefox, or a real phone.
+
+---
+
+## 2026-12-02 · Artifact 5's card: phases 1 to 5 live (the Friday checkpoint)
+
+### What I asked for
+
+- Update the Artifact 5 card with Skate Lodge's progress before the checkpoint on Friday 12-04.
+
+### What changed
+
+- `cards.js`: the reflection now says that build phases 1 to 5 of 6 are live. To what was already listed, it adds:
+  - clubs and coaches;
+  - friends with block and report;
+  - the 124 skill cards;
+  - rink schedules that skaters keep right (choices only, confirmed by a second skater or a coach, never showing who).
+- It also tells what the security review of schedules found and what changed: counts include only adults who choose to be counted, and show from 3. It adds what I learned ("a number can give a person away as surely as a name") and what's next (a clip to your coach, trying lock-screen alerts, the show on December 7).
+- The link and status are unchanged: the live site, and "done" with the text opening "In progress".
+- The stylesheet and scripts are at `?v=20261202a`, so browsers fetch the new card.
+
+### Checked
+
+- At phone width (375 by 812) in the in-app browser, on a local copy: the lodge opens, the board shows "Open", the button and the new reflection, and the page has no errors.
+- Not checked: Safari, Firefox, or a real phone.

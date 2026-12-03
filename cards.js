@@ -194,16 +194,20 @@ window.ARTIFACTS = [
     link: "https://skate-lodge.vercel.app/",
     linkLabel: "Open Skate Lodge",
     reflection:
-      "In progress, and live: the first three build phases are on the site. Skate Lodge is my moonshot: a platform for figure skaters, their coaches and their clubs, grown out of MySkate. " +
-      "Live now: twelve rinks around Puget Sound on one page (reading their calendars by itself comes later); " +
-      "Jump Lab, which tracks the body in a 60-frame clip on your phone and estimates a jump's turns; a practice log; " +
-      "and accounts with two-step sign-in, a rink passport stamped by checking in, and XP, levels and badges worked out by the server and shown on a kiss and cry scoreboard after each session. " +
+      "In progress, and live: build phases 1 to 5 of 6 are on the site. Skate Lodge is my moonshot: a platform for figure skaters, their coaches and their clubs, grown out of MySkate. " +
+      "Live now: twelve rinks around Puget Sound on one page; Jump Lab, which tracks the body in a 60-frame clip on your phone and estimates a jump's turns; a practice log; " +
+      "accounts with two-step sign-in, a rink passport stamped by checking in, and XP, levels and badges shown on a kiss and cry scoreboard; " +
+      "clubs whose coaches see only what each skater turns on and set homework from a list; friends by exact username, with block and report on every profile; " +
+      "a card for each of 124 skills, with a 3-D skater of our own, shown to skaters once a coach checks it; " +
+      "and rink schedules that skaters keep right: a change is made of choices, goes live only when a second skater or a coach confirms it, never shows who made it, " +
+      "and reaches everyone who picked that session in their alerts. " +
       "Sign-ups are by invite while I test, so the rinks, Jump Lab and the practice log work without an account. " +
-      "On clips I filmed from the stands at an event (other skaters, so numbers only), Jump Lab found the body in 99% of frames, kept the skeleton on the skater in mid-air, " +
-      "and ran at 56 ms a frame on my iPhone. In a four-minute program it flagged 17 moments: 7 were jumps, 3 couldn't be judged, and 7 weren't. " +
-      "Its turn counts aren't checked against known answers yet. " +
-      "I learned that rules about accounts and where people are belong in the database, with tests that try to break them, not only in the page. " +
-      "Next: clubs, coaches and jump cards. The plan and every change are on GitHub at github.com/iiSurf/Skate-Lodge.",
+      "On clips I filmed from the stands (other skaters, so numbers only), Jump Lab found the body in 99% of frames and ran at 56 ms a frame on my iPhone; its turn counts aren't checked against known answers yet. " +
+      "Every feature that touches accounts, sharing or where people are gets a separate security review before it goes live. " +
+      "The one for schedules found that \"N skaters picked this\" could show that a single skater, maybe a teen, would be at a rink, " +
+      "so counts now include only adults who choose to be counted, and show from 3. " +
+      "I learned that a number can give a person away as surely as a name. " +
+      "Next: a skater sending a clip to their own coach, trying alerts on the phone's lock screen, and the show on December 7. The plan and every change are on GitHub at github.com/iiSurf/Skate-Lodge.",
     art: "lodge",
   },
 ];
