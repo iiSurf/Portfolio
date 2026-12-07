@@ -735,3 +735,30 @@ What I asked the AI for, what changed, and what I decided. Newest entries go at 
 
 - At phone width (375 by 812) in the in-app browser, on a local copy: the lodge opens, the board shows "Open", the button and the new reflection, and the page has no errors.
 - Not checked: Safari, Firefox, or a real phone.
+
+---
+
+## 2026-12-06 · Artifact 5's card: everything since December 2
+
+### What I asked for
+
+- Update the Artifact 5 card with all the changes since the last update, so it is up to date before the show on December 7.
+
+### What changed
+
+- `cards.js`: the reflection still says build phases 1 to 5 of 6 are live, and now adds "plus a full redesign". To what was already listed, it adds:
+  - every one of the twelve rinks said yes to Skate Lodge reading its public calendar;
+  - My ice (the next seven days of only the rinks and kinds of ice you follow);
+  - lock-screen alerts, which reached my locked iPhone (they were "next" last time);
+  - the program planner (draw your path on a rink, place each element, line them up with your music);
+  - the redesign: a new frame and bottom bar, eleven colour themes, a line of encouragement after saving a session;
+  - signed in, the practice log, programs, starred sessions, ice choices, ticked drills and settings are kept in the account, so a lost phone loses nothing;
+  - the bug hunt: 153 bugs fixed, each with a test, and 529 tests on every change;
+  - what the security review of keeping records in accounts found (on a shared phone, one skater's change could overwrite another's) and what changed.
+- What I learned adds "syncing is mostly deciding, fairly, whose copy wins". Next is now the show on December 7, a clip to your own coach, and a journal for each program.
+- The stylesheet and scripts are at `?v=20261206a`, so browsers fetch the new card.
+
+### Checked
+
+- At phone width (375 by 812) in the in-app browser, on a local copy: the lodge opens, the board shows "Open", the button and the new reflection, and the page has no errors.
+- Not checked: Safari, Firefox, or a real phone.
