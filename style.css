@@ -331,7 +331,7 @@ html.village-off .star, html.village-off .bulb, html.village-off .smoke circle {
 .street {
   margin-top: clamp(28px, 6vh, 64px);
   display: grid;
-  grid-template-columns: repeat(var(--shops, 5), minmax(0, 1fr));   /* script.js sets --shops: 5, or 6 with an extra fitting shop */
+  grid-template-columns: repeat(var(--shops, 5), minmax(0, 1fr));   /* script.js sets --shops to the number of shops: 6, or 7 with an extra fitting shop */
   gap: clamp(10px, 1.6vw, 24px);
   align-items: end;
 }

@@ -3,7 +3,7 @@
 - Live Website here [my Portfolio](https://iisurf.github.io/Portfolio/).
 
 
-My portfolio for this quarter: a paper-cut frozen lake where figure skaters practice their axel jumps under glowing lanterns, and a village with one cozy shop for each of my five artifacts.
+My portfolio for this quarter: a paper-cut frozen lake where figure skaters practice their axel jumps under glowing lanterns, and a village with one cozy shop for each of my six artifacts.
 The first shop is a skate fitting shop, with a wall of figure skates, stacked boot boxes, blades and cute soft guards, where you can meet me and read my resume.
 It's a static site (HTML, CSS, JavaScript), so it runs on GitHub Pages with no setup.
 
@@ -12,7 +12,7 @@ It's a static site (HTML, CSS, JavaScript), so it runs on GitHub Pages with no s
 | File | What it is |
 | --- | --- |
 | `index.html` | The page, including the paper-cut lake scene and the village |
-| `cards.js` | **My About me, my resume and the five artifact cards. Edit this file to hand in an artifact or update my resume.** |
+| `cards.js` | **My About me, my resume and the six artifact cards. Edit this file to hand in an artifact or update my resume.** |
 | `style.css` | Colors, fonts and layout |
 | `script.js` | The figure skaters and their axel practice, skate tracings, snow, hidden secrets, music bell, the shops, the shop interiors (shopkeeper and menu board), and the skate fitting shop |
 | `LOG.md` | Build log: what I asked for and what changed |
@@ -51,7 +51,7 @@ They live at the top of `cards.js`, in the `window.ABOUT` block, and show up in 
 `fittingShop` in `cards.js` decides:
 
 - `fittingShop: 1` (how it is now) turns Artifact 1's shop into the skate fitting shop. Artifact 1's card is still inside, on its own tab next to About me and Resume. Any other artifact number works the same way.
-- `fittingShop: "extra"` (or `0`) gives the skate fitting shop its own sixth shop at the start of the street, and all five artifact shops go back to normal.
+- `fittingShop: "extra"` (or `0`) gives the skate fitting shop its own seventh shop at the start of the street, and all six artifact shops go back to normal.
 
 ## Linking to one shop
 

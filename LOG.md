@@ -762,3 +762,24 @@ What I asked the AI for, what changed, and what I decided. Newest entries go at 
 
 - At phone width (375 by 812) in the in-app browser, on a local copy: the lodge opens, the board shows "Open", the button and the new reflection, and the page has no errors.
 - Not checked: Safari, Firefox, or a real phone.
+
+---
+
+## 2026-12-06 · Artifact 6: Control Flow Chronicles
+
+### What I asked for
+
+- Add my ControlFlowChronicles repository (github.com/iiSurf/ControlFlowChronicles) to the portfolio as an Artifact 6 card, next to the five cards already there.
+
+### What changed
+
+- `cards.js`: a sixth card, `number: 6`, done. The title is "Control Flow Chronicles" (with spaces, so it wraps on the shop's label; as one word it ran off the edge), the sign says "Will It Assemble?" (the game's own name), and the link is the live game, https://iisurf.github.io/ControlFlowChronicles/, with the label "Play the game".
+- The reflection says what the game is (a learning game for my computer systems class, nineteen parts: x86 assembly, the memory hierarchy, caches, virtual memory and the Y86-64 processor), the games and toys inside it, the Class Practice levels, cheat sheets, review mixes and the Lab, that it is one HTML file on GitHub Pages, and how it grew: parts added from October 17 to November 29, with about half the commits rebuilding a lesson to be easier to follow.
+- `script.js`: a new concept picture, `art: "chip"`: a processor chip wired to a few lines of code, with a jump arrow looping back up (control flow). It has a matching neon chip over the door. The sixth shop also gets colours of its own (plum walls, so it isn't a copy of the first shop's red) and its own shopkeeper (glasses, a lilac top), instead of repeating shop 1's.
+- "Five" became "six" where the site counts artifacts: the village's "Six artifacts" heading, the page description, my About text ("This quarter I'm making six projects"), the comments in `cards.js`, and `README.md`. The street already makes one column per shop, so six fit in a row.
+- The stylesheet and scripts are at `?v=20261206b`, so browsers fetch the new card.
+
+### Checked
+
+- In the in-app browser, on a local copy, at desktop width and phone width (375 by 812): the street shows six shops, the sixth with the chip picture, "Will It Assemble?" on its sign and "Control Flow Chronicles" on its label; `#artifact-6` opens it; the board shows "Open", the "Play the game" button (it opens the game in a new tab) and the reflection. No page errors.
+- Not checked: Safari, Firefox, or a real phone.

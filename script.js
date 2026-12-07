@@ -3107,7 +3107,18 @@
       '<path d="M20,62 L16.5,69 H23.5 Z M100,58 L96,67 H104 Z" fill="#ffffff"/>' +
       '<path d="M6,80 H114" stroke="#7be3ff" stroke-width="1.6"/>' +
       '<path d="M66,85 Q88,81 110,85" stroke="#7be3ff" stroke-width="1.2" fill="none" opacity=".8"/>' +
-      '<path d="M100,14 L101.5,18 L106,19 L101.5,20.5 L100,25 L98.5,20.5 L94,19 L98.5,18 Z" fill="#fff2c8"/>'
+      '<path d="M100,14 L101.5,18 L106,19 L101.5,20.5 L100,25 L98.5,20.5 L94,19 L98.5,18 Z" fill="#fff2c8"/>',
+    // the assembly game: a processor chip wired to a few lines of code, with a jump looping back up (control flow)
+    chip:
+      '<g stroke="#d8e0f2" stroke-width="2" stroke-linecap="round"><path d="M26,14 V20 M36,14 V20 M46,14 V20 M26,64 V70 M36,64 V70 M46,64 V70 M8,32 H14 M8,42 H14 M8,52 H14 M58,32 H64 M58,42 H64 M58,52 H64"/></g>' +
+      '<rect x="14" y="20" width="44" height="44" rx="5" fill="#26346e" stroke="#9fb8ff" stroke-width="1.4"/>' +
+      '<rect x="25" y="31" width="22" height="22" rx="3" fill="#f2b83f"/><rect x="29" y="35" width="14" height="14" rx="2" fill="none" stroke="#c48a1e" stroke-width="1.2"/>' +
+      '<path d="M64,42 H70" stroke="#f2b83f" stroke-width="1.4" stroke-dasharray="2 2"/>' +
+      '<rect x="70" y="14" width="38" height="58" rx="5" fill="rgba(255,255,255,.08)" stroke="#d8e0f2" stroke-width="1.2"/>' +
+      '<g stroke-width="3" stroke-linecap="round"><path d="M76,24 H90" stroke="#7be3ff"/><path d="M76,33 H100" stroke="#c79be6"/><path d="M80,42 H96" stroke="#e0457a"/>' +
+      '<path d="M80,51 H92" stroke="#c79be6"/><path d="M76,60 H98" stroke="#f2b83f"/></g>' +
+      '<path d="M108,60 C117,60 117,24 108,24" fill="none" stroke="#fff2c8" stroke-width="1.5"/><path d="M111,21 L106.5,24 L111,27" fill="none" stroke="#fff2c8" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>' +
+      '<path d="M22,74 L23.3,77.7 L27,79 L23.3,80.3 L22,84 L20.7,80.3 L17,79 L20.7,77.7 Z" fill="#fff2c8"/>'
   };
   ART.castle = ART.globe = ART.mountain;
 
@@ -3119,6 +3130,8 @@
     calendar: "M-11,-7 H11 V10 H-11 Z M-11,-2 H11 M-5,-12 V-5 M5,-12 V-5",
     // the lodge: a little house with a steep roof and a door
     lodge: "M-11,10 V-1 M11,10 V-1 M-14,1 L0,-12 L14,1 M-11,10 H11 M-3.5,10 V3 H3.5 V10",
+    // the assembly game: a chip with three pins on each side
+    chip: "M-7,-7 H7 V7 H-7 Z M-4,-7 V-12 M0,-7 V-12 M4,-7 V-12 M-4,7 V12 M0,7 V12 M4,7 V12 M-7,-4 H-12 M-7,0 H-12 M-7,4 H-12 M7,-4 H12 M7,0 H12 M7,4 H12",
     // the skate fitting shop: a figure skate (boot, blade with its toe pick curling up at the front)
     skate: "M-9,-11 V3 H8 Q12,3 12,0 Q12,-3 7,-4 L1,-6 V-11 Z M-12,9 H9 Q13,9 13,5 M-6,3 V9 M6,3 V9"
   };
@@ -3129,7 +3142,8 @@
     { wall: "#3d5bb5", trim: "#eef2ff", awn: "#2b3f8f", door: "#24305e", neon: "#ff8fc8" },
     { wall: "#6b4aa8", trim: "#f3ebff", awn: "#8f6bd6", door: "#3a2660", neon: "#7be3ff" },
     { wall: "#d9773a", trim: "#fff1e0", awn: "#c0532a", door: "#5a2c18", neon: "#9fb8ff" },
-    { wall: "#2f7f8f", trim: "#e6fbff", awn: "#1f5f6f", door: "#173f4a", neon: "#ffd36b" }
+    { wall: "#2f7f8f", trim: "#e6fbff", awn: "#1f5f6f", door: "#173f4a", neon: "#ffd36b" },
+    { wall: "#9c3f78", trim: "#ffeef8", awn: "#c75a9a", door: "#4a1f3a", neon: "#7be3ff" }
   ];
   // the skate fitting shop when it is an extra shop of its own (inside an artifact's shop it keeps that shop's colours)
   var FIT_PALETTE = { wall: "#c4507f", trim: "#fff0f6", awn: "#6b4aa8", door: "#4a2350", neon: "#7be3ff" };
@@ -3194,7 +3208,7 @@
     fittingShop: 1,
     shopName: "Skate Fitting",
     greeting: "Hi, I'm Nick",
-    about: "I have a passion for figure skating, ask me about how to join the UW Figure Skating Team. I'm learning to build websites and apps. This quarter I'm making five projects,and each one gets its own little shop in the village by the lake.",
+    about: "I have a passion for figure skating, ask me about how to join the UW Figure Skating Team. I'm learning to build websites and apps. This quarter I'm making six projects, and each one gets its own little shop in the village by the lake.",
     traits: ["Hardworking", "Not afraid to fail", "Attentive"],
     keeperSays: "Welcome in! Let's find you the perfect fit.",
     resumeLinkLabel: "Download my resume"
@@ -3357,7 +3371,7 @@
     var box = $("street");
     buildShopList();
     var cards = Array.isArray(window.ARTIFACTS) && window.ARTIFACTS.length;
-    box.style.setProperty("--shops", Math.max(5, SHOPS.length));   // one column per shop, never wider than a fifth
+    box.style.setProperty("--shops", Math.max(5, SHOPS.length));   // one column per shop (six now, seven with an extra fitting shop), never wider than a fifth
     box.innerHTML = (cards ? "" : '<p class="load-note">No cards found. Check cards.js for a missing quote or comma.</p>') +
       SHOPS.map(function (s, i) { return s.fit ? fitShopHTML(s, i) : artifactShopHTML(s, i); }).join("");
     box.addEventListener("click", function (e) {
@@ -3373,7 +3387,8 @@
     { skin: "#8d5a3c", hair: "#1d1420", top: "#f2b83f", style: "bun", hat: "" },
     { skin: "#e3b08a", hair: "#2a1b30", top: "#7be3ff", style: "curly", hat: "" },
     { skin: "#5b3a2a", hair: "#151018", top: "#fff1e0", style: "glasses", hat: "" },
-    { skin: "#f5d3b8", hair: "#c98a4a", top: "#e6fbff", style: "earmuffs", hat: "#e0457a" }
+    { skin: "#f5d3b8", hair: "#c98a4a", top: "#e6fbff", style: "earmuffs", hat: "#e0457a" },
+    { skin: "#c68863", hair: "#3a2418", top: "#c79be6", style: "glasses", hat: "" }
   ];
 
   // An original, friendly shopkeeper drawn from the waist up (the counter hides the rest). outfit, when given, dresses them

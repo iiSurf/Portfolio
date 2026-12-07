@@ -6,7 +6,7 @@
   Two things live in this file:
     - ABOUT: your About me and your resume. They hang in the
       skate fitting shop (fittingShop below picks which shop).
-    - ARTIFACTS: your five artifact cards, one shop each.
+    - ARTIFACTS: your six artifact cards, one shop each.
 
   To hand in an artifact:
 
@@ -27,10 +27,10 @@
 
   Fields:
     fittingShop      Which shop becomes the skate fitting shop.
-                       1 to 5   = that artifact's shop. Its artifact card
+                       1 to 6   = that artifact's shop. Its artifact card
                                   stays inside too, on its own tab.
                        "extra"  = a sixth shop of its own at the start of
-                                  the street (0 does the same). All five
+                                  the street (0 does the same). All six
                                   artifact shops then stay as they are.
     shopName         The words on the shop's sign. Short is best.
     greeting         The big hello at the top of the board.
@@ -54,7 +54,7 @@ window.ABOUT = {
   greeting: "Hi, I'm nick",
   about:
     "I love figure skating, ask me about how to join the UW Figure Skating Team. " +
-    "This quarter I'm making five projects, and each one gets its own little shop in the village by the lake.",
+    "This quarter I'm making six projects, and each one gets its own little shop in the village by the lake.",
   traits: ["Hardworking", "Not afraid to fail", "Attentive"],
   keeperSays: "Welcome in! Let's find you the perfect fit.",
   resume: [
@@ -99,7 +99,7 @@ window.ABOUT = {
   ------------------------------------------------------------
 
   Fields:
-    number      Artifact number (1 to 5). Don't change these.
+    number      Artifact number (1 to 6). Don't change these.
     status      "done" for a finished artifact, "idea" for a placeholder.
     title       The card's heading.
     shopName    Optional. The words on the shop's sign. A finished artifact shows
@@ -110,7 +110,7 @@ window.ABOUT = {
     reflection  A few sentences on how it went and what you learned.
                 For an idea card, this is where your idea goes.
     art         Which little concept picture to show:
-                "mountain", "tracker", "coach", "language", "calendar", or "lodge".
+                "mountain", "tracker", "coach", "language", "calendar", "lodge", or "chip".
                 Three of them also change the room inside the shop: "coach" is the
                 coaches' room, "language" the snowboard shop, and "lodge" the lodge lobby.
 */
@@ -217,5 +217,26 @@ window.ARTIFACTS = [
       "I learned that a number can give a person away as surely as a name, and that syncing is mostly deciding, fairly, whose copy wins. " +
       "Next: the show on December 7, a skater sending a clip to their own coach, and a journal for each program. The plan and every change are on GitHub at github.com/iiSurf/Skate-Lodge.",
     art: "lodge",
+  },
+  {
+    number: 6,
+    status: "done",
+    title: "Control Flow Chronicles",
+    shopName: "Will It Assemble?",
+    link: "https://iisurf.github.io/ControlFlowChronicles/",
+    linkLabel: "Play the game",
+    reflection:
+      "Will It Assemble? is a learning game for my computer systems class: you learn by doing things, not by reading. " +
+      "In nineteen parts it covers x86 assembly, the memory hierarchy, caches, virtual memory and the Y86-64 processor. " +
+      "Most lessons are small games and toys: a stack to push and pop, a DRAM chip to read, a cache to fill block by block, a be-the-MMU game, " +
+      "a be-the-assembler bench that turns Y86-64 instructions into bytes, and a step-through run of a loop. " +
+      "Bigger problems break into guided steps that fill in as you answer. Every part ends with a Class Practice level that works through that week's in-class worksheet, " +
+      "and has a one-page cheat sheet for exam review. Eight shuffled review mixes pick new questions on every replay, " +
+      "and a Lab works out any instruction, operand or flag step by step. " +
+      "It is one HTML file with no build step, so it runs on GitHub Pages. " +
+      "I added parts as the class reached them, from October 17 to November 29, and about half of my commits went back to rebuild a lesson that was hard to follow. " +
+      "I learned that a lesson isn't finished when its answers are right, only when it is easy to learn from. " +
+      "The code and the list of all nineteen parts are on GitHub at github.com/iiSurf/ControlFlowChronicles.",
+    art: "chip",
   },
 ];
