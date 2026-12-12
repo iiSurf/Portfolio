@@ -808,3 +808,4 @@ What I asked the AI for, what changed, and what I decided. Newest entries go at 
 
 - In headless Chrome on a local copy, at phone width (375 by 812) and computer width (1280 by 1000): the lodge opens on `#artifact-5`, the board shows "Open", the button and the new reflection, and the page has no errors. At phone width, this headless check clips the board's right edge, and the live site shows the same clipping in the same check, so it comes from the check, not from this change. The in-app browser couldn't open the local copy this time.
 - Not checked: Safari, Firefox, or a real phone.
+- Live: pushed (a59cb64) with my OK, and GitHub Pages served the new card about 35 seconds later. Checked in headless Chrome on the live site: `#artifact-5` shows the new reflection and the "Open Skate Lodge" button, and the street still has six shops, with "Will It Assemble?" on the sixth.
