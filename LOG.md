@@ -783,3 +783,28 @@ What I asked the AI for, what changed, and what I decided. Newest entries go at 
 
 - In the in-app browser, on a local copy, at desktop width and phone width (375 by 812): the street shows six shops, the sixth with the chip picture, "Will It Assemble?" on its sign and "Control Flow Chronicles" on its label; `#artifact-6` opens it; the board shows "Open", the "Play the game" button (it opens the game in a new tab) and the reflection. No page errors.
 - Not checked: Safari, Firefox, or a real phone.
+
+---
+
+## 2026-12-11 · Artifact 5's card: ready to hand in
+
+### What I asked for
+
+- Update the Skate Lodge card before the Sunday 12-13 deadline. It was last updated on 12-06, and still said "Next: the show on December 7".
+
+### What changed
+
+- `cards.js`: the reflection now starts with what Skate Lodge is, instead of "In progress". It says phases 1 to 5 of 6 are live, plus the redesign and the skate bench from phase 6, and groups the rest by rinks, skating and people. New in it:
+  - blade time: New ice session, a blade on Home that fills with your hours on the ice and turns coral when it's time to sharpen, and a lock-screen reminder;
+  - My skates (sharpenings and boots) and a skate shops page with four shops that sharpen figure skates;
+  - nine app icons to choose from for the Home Screen;
+  - 567 tests on every change (it said 529);
+  - what the security review of skate shops found (a coach anywhere, or three skaters stamped at any rink, could hide any shop) and the fix;
+  - what I learned from Kraken: a rink's yes isn't always the whole answer, when the company that owns its website and the booking company that runs its calendar each ask for written consent.
+- "Next" is now Kraken's schedule once that yes arrives, the music room, a journal for each program, and sending a jump clip to your own coach.
+- The stylesheet and scripts are at `?v=20261211a`, so browsers fetch the new card.
+
+### Checked
+
+- In headless Chrome on a local copy, at phone width (375 by 812) and computer width (1280 by 1000): the lodge opens on `#artifact-5`, the board shows "Open", the button and the new reflection, and the page has no errors. At phone width, this headless check clips the board's right edge, and the live site shows the same clipping in the same check, so it comes from the check, not from this change. The in-app browser couldn't open the local copy this time.
+- Not checked: Safari, Firefox, or a real phone.

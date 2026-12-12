@@ -194,28 +194,33 @@ window.ARTIFACTS = [
     link: "https://skate-lodge.vercel.app/",
     linkLabel: "Open Skate Lodge",
     reflection:
-      "In progress, and live: build phases 1 to 5 of 6 are on the site, plus a full redesign. Skate Lodge is my moonshot: a platform for figure skaters, their coaches and their clubs, grown out of MySkate. " +
-      "Live now: twelve rinks around Puget Sound on one page, and every one of them has said yes to Skate Lodge reading its public calendar; " +
+      "Skate Lodge is my moonshot: a platform for figure skaters, their coaches and their clubs, grown out of MySkate. It's live, with build phases 1 to 5 of 6 on the site, plus a full redesign and the skate bench from phase 6. " +
+      "For the rinks: twelve rinks around Puget Sound on one page, and every one of them has said yes to Skate Lodge reading its public calendar; " +
       "My ice, which opens on the next seven days of only the rinks and kinds of ice you follow; " +
       "alerts on the phone's lock screen when a session you picked moves (a real one reached my locked iPhone); " +
-      "Jump Lab, which tracks the body in a 60-frame clip on your phone and estimates a jump's turns; a practice log; " +
-      "a program planner, where you draw your path on a rink with a finger, place each jump and spin, and line them up with your music; " +
-      "accounts with two-step sign-in, a rink passport stamped by checking in, and XP, levels and badges shown on a kiss and cry scoreboard; " +
-      "clubs whose coaches see only what each skater turns on and set homework from a list; friends by exact username, with block and report on every profile; " +
-      "a card for each of 124 skills, with a 3-D skater of our own, shown to skaters once a coach checks it; " +
       "and rink schedules that skaters keep right: a change is made of choices, goes live only when a second skater or a coach confirms it, never shows who made it, " +
       "and reaches everyone who picked that session in their alerts. " +
-      "The redesign gave every page a new frame and a bottom bar, eleven colour themes to choose from, and a line of encouragement after you save a session. " +
-      "Signed in, what you make is kept in your account, not only on the phone: your practice log, programs, starred sessions, ice choices, ticked drills and settings, so a lost phone loses nothing. " +
+      "For skating: Jump Lab, which tracks the body in a 60-frame clip on your phone and estimates a jump's turns; a practice log; " +
+      "a program planner, where you draw your path on a rink with a finger, place each jump and spin, and line them up with your music; " +
+      "and, new this week, blade time: tap New ice session as you step on, and a blade on Home fills with your hours on the ice and turns coral when it's time to sharpen, with a reminder on the lock screen. " +
+      "My skates keeps each pair's sharpenings and the boots you've worn, and a skate shops page lists four shops that sharpen figure skates, sorted by your rinks. " +
+      "For people: accounts with two-step sign-in, a rink passport stamped by checking in, and XP, levels and badges shown on a kiss and cry scoreboard; " +
+      "clubs whose coaches see only what each skater turns on and set homework from a list; friends by exact username, with block and report on every profile; " +
+      "a card for each of 124 skills, with a 3-D skater of our own, shown to skaters once a coach checks it. " +
+      "The redesign gave every page a new frame and a bottom bar, eleven colour themes, a line of encouragement after you save a session, and nine app icons to choose from for your Home Screen. " +
+      "Signed in, what you make is kept in your account, not only on the phone, so a lost phone loses nothing. " +
       "Sign-ups are by invite while I test, so the rinks, Jump Lab, the practice log and the planner work without an account. " +
       "On clips I filmed from the stands (other skaters, so numbers only), Jump Lab found the body in 99% of frames and ran at 56 ms a frame on my iPhone; its turn counts aren't checked against known answers yet. " +
-      "Before the show I ran a bug hunt, with a second set of eyes on it: 153 bugs fixed, each with a test, and 529 tests now run on every change. " +
+      "I ran a bug hunt with a second set of eyes on it: 153 bugs fixed, each with a test, and 567 tests now run on every change. " +
       "Every feature that touches accounts, sharing or where people are gets a separate security review before it goes live. " +
       "The one for schedules found that \"N skaters picked this\" could show that a single skater, maybe a teen, would be at a rink, " +
       "so counts now include only adults who choose to be counted, and show from 3. " +
       "The one for keeping records in accounts found that on a shared phone, one skater's recent change could overwrite another's records, so each phone's change times now belong to one account. " +
-      "I learned that a number can give a person away as surely as a name, and that syncing is mostly deciding, fairly, whose copy wins. " +
-      "Next: the show on December 7, a skater sending a clip to their own coach, and a journal for each program. The plan and every change are on GitHub at github.com/iiSurf/Skate-Lodge.",
+      "The one for skate shops found that a coach anywhere, or three skaters stamped at any rink, could hide any shop, so a report now counts only at that shop's own rink. " +
+      "I learned that a number can give a person away as surely as a name, that syncing is mostly deciding, fairly, whose copy wins, " +
+      "and that a rink's yes isn't always the whole answer: Kraken's rink said yes, but the company that owns its website and the booking company that runs its calendar each ask for written consent, " +
+      "so I'm asking them in writing instead of working around it. " +
+      "Next: Kraken's schedule once that yes arrives, the music room, a journal for each program, and sending a jump clip to your own coach. The plan and every change are on GitHub at github.com/iiSurf/Skate-Lodge.",
     art: "lodge",
   },
   {
