@@ -809,3 +809,21 @@ What I asked the AI for, what changed, and what I decided. Newest entries go at 
 - In headless Chrome on a local copy, at phone width (375 by 812) and computer width (1280 by 1000): the lodge opens on `#artifact-5`, the board shows "Open", the button and the new reflection, and the page has no errors. At phone width, this headless check clips the board's right edge, and the live site shows the same clipping in the same check, so it comes from the check, not from this change. The in-app browser couldn't open the local copy this time.
 - Not checked: Safari, Firefox, or a real phone.
 - Live: pushed (a59cb64) with my OK, and GitHub Pages served the new card about 35 seconds later. Checked in headless Chrome on the live site: `#artifact-5` shows the new reflection and the "Open Skate Lodge" button, and the street still has six shops, with "Will It Assemble?" on the sixth.
+
+## 2026-12-12 · Artifact 5 card: the journal, the music room and the small fixes
+
+### What I asked for
+
+"Yes, do the card", after the program journal and the small fixes went live on Skate Lodge.
+
+### What changed
+
+- The card's reflection now names the music room and the journal for each program (both live), fifteen colour themes (the newest four from a page of style drawings), the Home Screen guide on iPhone, and 621 tests (was 567).
+- One more thing a security review found: Download everything gave the exact time another skater had acted on a shop, so others' actions are now a day only.
+- "Next" no longer lists the music room or the journal. It now lists Kraken's schedule, a clip to your own coach, the rink map with sharing each skater turns on, and the rest of the skate bench.
+- `?v=20261212a` on the page's files, so browsers fetch the new card.
+
+### Checked
+
+- `node --check cards.js`. In the browser pane on a local copy: the lodge opened card 5 and showed every new line.
+- Not checked: the live site (not pushed yet), Safari, or a real phone.
