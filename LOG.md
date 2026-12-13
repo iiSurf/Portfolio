@@ -871,3 +871,8 @@ The feedback on the card: "For the final card, add how phase 6 goes." The card n
 
 - The page reader paragraph now says the Kraken Community Iceplex said yes in writing and its public skate and freestyle times are live (plain code reads its pages; a GitHub job opens its full calendars as a visitor would), with two security reviews and a check on a simulated iPhone. "Next" no longer lists Kraken.
 - Checked: `node --check cards.js`. Not checked: Safari, a real phone.
+
+## 2026-12-13 · Artifact 5 card: the gate is half done
+
+- The gate sentence now says what's done (the bad-day plan, spike alerts, logs cleared after 30 days, each reviewed) and what's left (a real restore, someone else reading the privacy page, a real sign-in email sender). `?v=20261213e`.
+- Checked: `node --check cards.js`. Not checked: Safari, a real phone.
