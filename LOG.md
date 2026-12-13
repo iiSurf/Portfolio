@@ -861,3 +861,8 @@ The feedback on the card: "For the final card, add how phase 6 goes." The card n
 - Phase 6's built list now adds aches and rest, punch cards and passes, warm-ups and cool-downs, and session history (start and end times only the skater sees, blade time from the timer). "Not built yet" is down to the season sheet and the page reader.
 - A sentence on the owner's decision that records belong in the database, not the phone alone. 689 tests (was 655). `?v=20261213c`.
 - Checked: `node --check cards.js`; on a local copy, card 5 shows every new line. Not checked: the live site (not pushed), Safari, a real phone.
+
+## 2026-12-13 · Artifact 5 card: the week sheet, the season sheet, the page reader
+
+- Built list adds the week sheet (four celebration scenes in turn, kind on a light week) and the season sheet. "Not built yet" is gone: the page reader is described as built and tested on made-up pages only, two security reviews, no site allowed until its terms are read. 739 tests (was 689). `?v=20261213d`.
+- Checked: `node --check cards.js`. Not checked: the live site (not pushed), Safari, a real phone.
