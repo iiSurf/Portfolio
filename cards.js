@@ -213,7 +213,7 @@ window.ARTIFACTS = [
       "Signed in, what you make is kept in your account, not only on the phone, so a lost phone loses nothing. " +
       "Sign-ups are by invite while I test, so the rinks, Jump Lab, the practice log and the planner work without an account. " +
       "On clips I filmed from the stands (other skaters, so numbers only), Jump Lab found the body in 99% of frames and ran at 56 ms a frame on my iPhone; its turn counts aren't checked against known answers yet. " +
-      "I ran a bug hunt with a second set of eyes on it: 153 bugs fixed, each with a test, and 621 tests now run on every change. " +
+      "I ran a bug hunt with a second set of eyes on it: 153 bugs fixed, each with a test, and 645 tests now run on every change. " +
       "Every feature that touches accounts, sharing or where people are gets a separate security review before it goes live. " +
       "The one for schedules found that \"N skaters picked this\" could show that a single skater, maybe a teen, would be at a rink, " +
       "so counts now include only adults who choose to be counted, and show from 3. " +
@@ -223,11 +223,13 @@ window.ARTIFACTS = [
       "I learned that a number can give a person away as surely as a name, that syncing is mostly deciding, fairly, whose copy wins, " +
       "and that a rink's yes isn't always the whole answer: Kraken's rink said yes, but the company that owns its website and the booking company that runs its calendar each ask for written consent, " +
       "so I'm asking them in writing instead of working around it. " +
-      "How phase 6 went, the week after the show: part of it is done. Built and live: the music room, the skate bench's sharpenings, hollow, hours and reminder, a journal for each program, four more colour themes, and the Home Screen guide. " +
-      "Not built yet: the rink map with sharing (it waits for a drawing I approve and its own security review), aches and rest, warm-up, the punch card, the season sheet, the page reader, and the bench's heat-moulding and fit notes. " +
+      "How phase 6 went, the week after the show: part of it is done. Built and live: the music room, the skate bench's sharpenings, hollow, hours and reminder, a journal for each program, four more colour themes, the Home Screen guide, and the rink map. " +
+      "The rink map took seven rounds of drawings before I approved one (rings of little rinks around yours, in Night ice). It is built, reviewed twice for safety, and live but switched off until I've tried it at a real rink with a friend. " +
+      "The review found that a web page can't prove where a phone is: someone could pretend to be at a rink. The server now checks the location once and keeps nothing, with daily limits, and I chose to keep it to approved friends only for now, with \"share with everyone\" switched off until there's a stronger check. " +
+      "Not built yet: aches and rest, warm-up, the punch card, the season sheet, the page reader, and the bench's heat-moulding and fit notes. " +
       "The gate before coaches and clubs I know get invites isn't done either: trying a real restore, a plan for a bad day, alerts for spikes, logs cleared after 30 days, someone else checking the privacy page, and a real sender for sign-in emails. " +
       "So that trial waits until the gate holds, and sign-ups stay by invite. " +
-      "Next: the gate first, then Kraken's schedule once that yes arrives, sending a jump clip to your own coach, and the rink map. The plan and every change are on GitHub at github.com/iiSurf/Skate-Lodge.",
+      "Next: the gate first, then Kraken's schedule once that yes arrives, sending a jump clip to your own coach, and turning the rink map on. The plan and every change are on GitHub at github.com/iiSurf/Skate-Lodge.",
     art: "lodge",
   },
   {
