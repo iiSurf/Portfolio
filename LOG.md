@@ -866,3 +866,8 @@ The feedback on the card: "For the final card, add how phase 6 goes." The card n
 
 - Built list adds the week sheet (four celebration scenes in turn, kind on a light week) and the season sheet. "Not built yet" is gone: the page reader is described as built and tested on made-up pages only, two security reviews, no site allowed until its terms are read. 739 tests (was 689). `?v=20261213d`.
 - Checked: `node --check cards.js`. Not checked: the live site (not pushed), Safari, a real phone.
+
+## 2026-12-13 · Artifact 5 card: Kraken's times are live
+
+- The page reader paragraph now says the Kraken Community Iceplex said yes in writing and its public skate and freestyle times are live (plain code reads its pages; a GitHub job opens its full calendars as a visitor would), with two security reviews and a check on a simulated iPhone. "Next" no longer lists Kraken.
+- Checked: `node --check cards.js`. Not checked: Safari, a real phone.
