@@ -836,3 +836,4 @@ The feedback on the card: "For the final card, add how phase 6 goes." The card n
 - The gate before coaches and clubs get invites isn't done, so that trial waits and sign-ups stay by invite, as BUILD.md says the card should say.
 - "Next" starts with the gate.
 - Checked on a local copy: card 5 shows the new lines.
+- Live: pushed (772a09b) with my OK; GitHub Pages served the new card and `?v=20261212a` within a minute.
