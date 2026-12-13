@@ -827,3 +827,12 @@ What I asked the AI for, what changed, and what I decided. Newest entries go at 
 
 - `node --check cards.js`. In the browser pane on a local copy: the lodge opened card 5 and showed every new line.
 - Not checked: the live site (not pushed yet), Safari, or a real phone.
+
+### Then: how phase 6 goes
+
+The feedback on the card: "For the final card, add how phase 6 goes." The card now says phase 6 is partly done, compared against Skate Lodge's `BUILD.md`:
+- Built and live: the music room, the skate bench's sharpenings, hours and reminder, the program journal, four more themes, and the Home Screen guide.
+- Not built yet: the rink map with sharing (waiting for an approved drawing and its review), aches and rest, warm-up, the punch card, the season sheet, the page reader, and heat-moulding and fit notes.
+- The gate before coaches and clubs get invites isn't done, so that trial waits and sign-ups stay by invite, as BUILD.md says the card should say.
+- "Next" starts with the gate.
+- Checked on a local copy: card 5 shows the new lines.
