@@ -855,3 +855,9 @@ The feedback on the card: "For the final card, add how phase 6 goes." The card n
 
 - Heat-moulding and fit notes went live, so the card lists the skate bench in full and no longer counts them as not built. 655 tests (was 645). `?v=20261213b`.
 - Checked: `node --check cards.js`. Not checked: the card rendered (a two-phrase change in the same sentence), the live site (not pushed).
+
+## 2026-12-13 · Artifact 5 card: aches, punch cards, warm-ups and session history
+
+- Phase 6's built list now adds aches and rest, punch cards and passes, warm-ups and cool-downs, and session history (start and end times only the skater sees, blade time from the timer). "Not built yet" is down to the season sheet and the page reader.
+- A sentence on the owner's decision that records belong in the database, not the phone alone. 689 tests (was 655). `?v=20261213c`.
+- Checked: `node --check cards.js`; on a local copy, card 5 shows every new line. Not checked: the live site (not pushed), Safari, a real phone.
