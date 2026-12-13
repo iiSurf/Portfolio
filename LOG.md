@@ -838,7 +838,7 @@ The feedback on the card: "For the final card, add how phase 6 goes." The card n
 - Checked on a local copy: card 5 shows the new lines.
 - Live: pushed (772a09b) with my OK; GitHub Pages served the new card and `?v=20261212a` within a minute.
 
-## 2026-12-13 · Artifact 5 card: the rink map
+## 2026-12-12 · Artifact 5 card: the rink map
 
 ### What changed
 
