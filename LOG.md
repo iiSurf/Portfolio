@@ -850,3 +850,8 @@ The feedback on the card: "For the final card, add how phase 6 goes." The card n
 
 - `node --check cards.js`; on a local copy, card 5 shows every new line.
 - Not checked: the live site (not pushed yet), Safari, or a real phone.
+
+## 2026-12-12 · Artifact 5 card: the skate bench in full
+
+- Heat-moulding and fit notes went live, so the card lists the skate bench in full and no longer counts them as not built. 655 tests (was 645). `?v=20261213b`.
+- Checked: `node --check cards.js`. Not checked: the card rendered (a two-phrase change in the same sentence), the live site (not pushed).
