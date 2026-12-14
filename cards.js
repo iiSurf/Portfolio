@@ -193,6 +193,8 @@ window.ARTIFACTS = [
     shopName: "Skate Lodge",
     link: "https://skate-lodge.vercel.app/",
     linkLabel: "Open Skate Lodge",
+    link2: "https://github.com/iiSurf/Skate-Lodge/blob/main/demo/skate-lodge-demo.mp4",
+    link2Label: "Watch the 2-minute video",
     reflection:
       "Skate Lodge is my moonshot: a platform for figure skaters, their coaches and their clubs, grown out of MySkate, and live on the web for iPhone. " +
       "For the rink: twelve Puget Sound rinks' schedules on one page, alerts when a session you picked moves, and schedules skaters keep right together. " +

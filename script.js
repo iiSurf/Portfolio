@@ -3450,7 +3450,7 @@
         '<div class="fit-top">' +
           '<div class="row head"><span>Artifact ' + esc(a.number) + '</span><span class="tag">' + (done ? "&#9733; Open" : "&#9825; Idea") + "</span></div>" +
           '<h2 class="row title" id="boardTitle">' + esc(a.title) + "</h2>" +
-          '<div class="row card-go">' + link + "</div>" +
+          '<div class="row card-go">' + link + (a.link2 ? boardLink(a.link2, a.link2Label || "More") : "") + "</div>" +
         "</div>" +
         '<div class="fit-scroll">' +
           '<div class="row label">' + (done ? "Reflection" : "The idea") + "</div>" +
@@ -5039,7 +5039,7 @@
       '<h3 class="row title">' + esc(a.title) + "</h3>" +
       '<div class="row label">' + (done ? "Reflection" : "The idea") + "</div>" +
       '<p class="board-text">' + esc(a.reflection) + "</p>" +
-      '<div class="row foot">' + (a.link && boardLink(a.link, a.linkLabel || "Open the artifact") || '<span class="board-link pending">Link coming when it\'s built</span>') + "</div>") : "";
+      '<div class="row foot">' + (a.link && boardLink(a.link, a.linkLabel || "Open the artifact") || '<span class="board-link pending">Link coming when it\'s built</span>') + (a.link2 ? boardLink(a.link2, a.link2Label || "More") : "") + "</div>") : "";
     var W = fitWallArt();
     var hook = '<svg viewBox="0 0 24 40" focusable="false"><rect x="5" y="0" width="14" height="6" rx="2" fill="#c48a1e"/><rect x="10" y="4" width="4" height="9" fill="#c48a1e"/>' +
       '<g fill="none" stroke="#f2b83f" stroke-width="2.4"><ellipse cx="12" cy="17" rx="3.4" ry="5"/><ellipse cx="12" cy="26" rx="3.4" ry="5"/><ellipse cx="12" cy="35" rx="3.4" ry="5"/></g></svg>';

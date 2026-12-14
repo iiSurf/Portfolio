@@ -535,6 +535,8 @@ a.board-link:hover, a.board-link:focus-visible { color: var(--neon); outline: no
 .card-board .fit-scroll .label { margin-top: 4px; }
 /* the link sits on its own ledge under the title, shaped like a board tab, so it is always in view */
 .board .card-go { margin-bottom: 22px; }
+/* a card may have a second link (the Artifact 5 video): side by side, wrapping on a narrow phone */
+.board .card-go, .board .foot { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; }
 .card-go .board-link {
   padding: 9px 16px 8px;
   border-radius: 8px 8px 3px 3px;
