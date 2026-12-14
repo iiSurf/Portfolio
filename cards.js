@@ -194,43 +194,15 @@ window.ARTIFACTS = [
     link: "https://skate-lodge.vercel.app/",
     linkLabel: "Open Skate Lodge",
     reflection:
-      "Skate Lodge is my moonshot: a platform for figure skaters, their coaches and their clubs, grown out of MySkate. It's live, with build phases 1 to 5 of 6 on the site, plus a full redesign and, from phase 6, the skate bench, a music room and a journal for each program. " +
-      "For the rinks: twelve rinks around Puget Sound on one page, and every one of them has said yes to Skate Lodge reading its public calendar; " +
-      "My ice, which opens on the next seven days of only the rinks and kinds of ice you follow; " +
-      "alerts on the phone's lock screen when a session you picked moves (a real one reached my locked iPhone); " +
-      "and rink schedules that skaters keep right: a change is made of choices, goes live only when a second skater or a coach confirms it, never shows who made it, " +
-      "and reaches everyone who picked that session in their alerts. " +
-      "For skating: Jump Lab, which tracks the body in a 60-frame clip on your phone and estimates a jump's turns; a practice log; " +
-      "a program planner, where you draw your path on a rink with a finger, place each jump and spin, and line them up with your music; " +
-      "a music room that plays your program music with a countdown, marks each element, slows a section down and counts clean run-throughs; " +
-      "a journal for each program, where after you skate it you mark how each element went and leave a note for next time, which only you read; " +
-      "and blade time: tap New ice session as you step on, and a blade on Home fills with your hours on the ice and turns coral when it's time to sharpen, with a reminder on the lock screen. " +
-      "My skates keeps each pair's sharpenings and the boots you've worn, and a skate shops page lists four shops that sharpen figure skates, sorted by your rinks. " +
-      "For people: accounts with two-step sign-in, a rink passport stamped by checking in, and XP, levels and badges shown on a kiss and cry scoreboard; " +
-      "clubs whose coaches see only what each skater turns on and set homework from a list; friends by exact username, with block and report on every profile; " +
-      "a card for each of 124 skills, with a 3-D skater of our own, shown to skaters once a coach checks it. " +
-      "The redesign gave every page a new frame and a bottom bar, fifteen colour themes (the newest four, Pixel, Rink lines, Candy and Neon, came from a page of style drawings), a line of encouragement after you save a session, nine app icons to choose from for your Home Screen, and on an iPhone, a guide to adding Skate Lodge to the Home Screen, which lock-screen alerts need. " +
-      "Signed in, what you make is kept in your account, not only on the phone, so a lost phone loses nothing. " +
-      "Sign-ups are by invite while I test, so the rinks, Jump Lab, the practice log and the planner work without an account. " +
-      "On clips I filmed from the stands (other skaters, so numbers only), Jump Lab found the body in 99% of frames and ran at 56 ms a frame on my iPhone; its turn counts aren't checked against known answers yet. " +
-      "I ran a bug hunt with a second set of eyes on it: 153 bugs fixed, each with a test, and 739 tests now run on every change. " +
-      "Every feature that touches accounts, sharing or where people are gets a separate security review before it goes live. " +
-      "The one for schedules found that \"N skaters picked this\" could show that a single skater, maybe a teen, would be at a rink, " +
-      "so counts now include only adults who choose to be counted, and show from 3. " +
-      "The one for keeping records in accounts found that on a shared phone, one skater's recent change could overwrite another's records, so each phone's change times now belong to one account. " +
-      "The one for skate shops found that a coach anywhere, or three skaters stamped at any rink, could hide any shop, so a report now counts only at that shop's own rink. " +
-      "The one for Download everything found it gave the exact time another skater had suggested or confirmed a shop, so what others did is now a day only. " +
-      "I learned that a number can give a person away as surely as a name, that syncing is mostly deciding, fairly, whose copy wins, " +
-      "and that a rink's yes isn't always the whole answer: Kraken's rink said yes, but the company that owns its website and the booking company that runs its calendar each ask for written consent, " +
-      "so I'm asking them in writing instead of working around it. " +
-      "How phase 6 went, the week after the show: part of it is done. Built and live: the music room, the skate bench in full (sharpenings, hollow, heat-moulding, fit notes, hours and the reminder), aches and rest, punch cards and passes, timed warm-ups and cool-downs, session history with all its stats (start and end times only you see, and blade time added from the session timer), a week sheet that celebrates each week in one of four scenes in turn (a podium, lantern night on your pond, a burst of ribbons, a rink scoreboard) and stays kind on a light week, a season sheet at the end of each skater's season, a journal for each program, four more colour themes, the Home Screen guide, and the rink map. " +
-      "The rink map took seven rounds of drawings before I approved one (rings of little rinks around yours, in Night ice). It is built, reviewed twice for safety, and live but switched off until I've tried it at a real rink with a friend. " +
-      "The review found that a web page can't prove where a phone is: someone could pretend to be at a rink. The server now checks the location once and keeps nothing, with daily limits, and I chose to keep it to approved friends only for now, with \"share with everyone\" switched off until there's a stronger check. " +
-      "The page reader turns a rink's schedule page into sessions. Its list of allowed sites starts empty, and a rink joins only after its terms are read and it says yes. The Kraken Community Iceplex said yes in writing, so its public skate and freestyle times are now live: plain code reads the text of its pages, and a GitHub job opens its full calendars a few times a day the way a visitor would, so our server never runs a browser. It passed two security reviews, and I checked it on a simulated iPhone. " +
-      "Late in the week I decided that a skater's records belong in the database, not on the phone alone, so every new piece saves to the account. " +
-      "The gate before coaches and clubs I know get invites is half done. The plan for a bad day is written, alerts for spikes reach my phone, and logs are cleared after 30 days, each with its own security review. Still to do: trying a real restore, someone else checking the privacy page, and a real sender for sign-in emails. " +
-      "So that trial waits until the gate holds, and sign-ups stay by invite. " +
-      "Next: the gate first, then sending a jump clip to your own coach, and turning the rink map on. The plan and every change are on GitHub at github.com/iiSurf/Skate-Lodge.",
+      "Skate Lodge is my moonshot: a platform for figure skaters, their coaches and their clubs, grown out of MySkate, and live on the web for iPhone. " +
+      "For the rink: twelve Puget Sound rinks' schedules on one page, alerts when a session you picked moves, and schedules skaters keep right together. " +
+      "For skating: Jump Lab estimates a jump's turns from a 60-frame clip, and you can send it to your own coach, who draws on a frame and adds cues. " +
+      "Also a practice log, a program planner, a music room, a journal, blade time, warm-ups, session history and a week sheet that celebrates each week. " +
+      "For people: accounts with two-step sign-in, clubs, friends, XP and a rink passport. New skaters get a short first-day setup. " +
+      "Everything that touches accounts, sharing or where people are gets its own security review, and a second set of eyes ran two bug hunts. " +
+      "980 tests run on every change. " +
+      "I learned that a number can give a person away as surely as a name, and that a rink's yes in writing comes before reading its schedule. " +
+      "Next: invites for coaches and clubs I know, and the rink map at a real rink. Every change is on GitHub at github.com/iiSurf/Skate-Lodge.",
     art: "lodge",
   },
   {
