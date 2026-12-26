@@ -4,8 +4,9 @@
   ============================================================
 
   Two things live in this file:
-    - ABOUT: your About me and your resume. They hang in the
-      skate fitting shop (fittingShop below picks which shop).
+    - ABOUT: your About me, your resume and the contact postcard.
+      They hang in the skate fitting shop (fittingShop below
+      picks which shop).
     - ARTIFACTS: your six artifact cards, one shop each.
 
   To hand in an artifact:
@@ -22,7 +23,7 @@
 
 /*
   ------------------------------------------------------------
-  ABOUT ME AND RESUME  (the skate fitting shop)
+  ABOUT ME, RESUME AND CONTACT  (the skate fitting shop)
   ------------------------------------------------------------
 
   Fields:
@@ -37,15 +38,43 @@
     about            A few sentences about you.
     traits           The little tiles under your About text.
     keeperSays       What the shopkeeper says in the speech bubble.
+
+    resumeName       The name at the top of the printed resume (and the PDF).
+    resumeRole       The heading at the top of the resume.
+    resumeSummary    The line under it.
+    resumeLinks      Links at the top, for example your GitHub. Write them
+                     in full, with https://. Your LinkedIn joins them by
+                     itself, from contactLink below.
     resume           Your resume, in sections. Each section has a heading
                      and a list of items. Add or delete items and whole
-                     sections as you like.
+                     sections as you like. An item is one of these:
+                       "Just some words"
+                       { label: "Languages", text: "Java, Python" }
+                       { title: "A job or a project", place: "Where",
+                         dates: "When", text: "A sentence about it",
+                         points: ["A bullet", "Another bullet"],
+                         links: ["https://..."] }
+                     Leave out any part you don't need. A big job can have
+                     its bullets in groups instead of points:
+                         groups: [{ name: "Part one", points: ["..."] }]
                      Anything in [square brackets] shows up as "still to
                      fill in", so replace it, brackets and all, with your
                      real details.
-    resumeLink       A link to your resume file, for example a PDF.
-                     Leave "" and the button stays hidden.
-    resumeLinkLabel  The words on that button.
+    resumeLink       A link to a resume file of your own, for example a PDF.
+                     Leave "" and the button prints this resume, or saves it
+                     as a PDF, so there is no second copy to keep up to date.
+    resumeLinkLabel  The words on that button when resumeLink is filled in.
+
+    contactLink      Where people can write to you: your LinkedIn address, for
+                     example "https://www.linkedin.com/in/your-name". It turns
+                     on the Contact tab, where a postcard shows it, and goes at
+                     the top of the resume too. Leave "" and all of that stays
+                     hidden.
+                     Don't put an email address or a phone number anywhere in
+                     this file: anyone can read it.
+    contactLinkLabel The words on the postcard's button.
+    contactTitle     The heading on the postcard.
+    contactText      What the postcard says.
 */
 
 window.ABOUT = {
@@ -57,40 +86,127 @@ window.ABOUT = {
     "This quarter I'm making six projects, and each one gets its own little shop in the village by the lake.",
   traits: ["Hardworking", "Not afraid to fail", "Attentive"],
   keeperSays: "Welcome in! Let's find you the perfect fit.",
+
+  resumeName: "Nick",
+  resumeRole: "Software Engineer",
+  resumeSummary: "B.S. in Computer Science, University of Washington Tacoma. Expected June 2027.",
+  resumeLinks: ["https://github.com/iiSurf"],
   resume: [
-    {
-      heading: "Education",
-      items: [
-        "University of Washington Tacoma",
-        "TCSS 490: Special Topics in Computing and Software Systems",
-      ],
-    },
     {
       heading: "Experience",
       items: [
-        "Software Engineer Intern at Outpave, LLC: August 2026 - Present",
-        "[One thing you did or learned there]",
+        {
+          title: "Software Engineer Intern",
+          place: "Outpave, LLC, remote",
+          dates: "Aug 2026 – Nov 2026",
+          text:
+            "Built a Terraform sandbox of a spend management platform. It became the basis for the production Terraform, " +
+            "so the company can onboard new clients with little manual setup.",
+          groups: [
+            {
+              name: "Cloud platform: AWS, Terraform, Docker",
+              points: [
+                "Deployed three containerized services to AWS with Terraform: ECS Fargate tasks behind Application Load Balancers, a React frontend on S3 and CloudFront, and ElastiCache (Valkey) for caching and a BullMQ job queue.",
+                "Built a GitHub Actions CI/CD pipeline that rebuilds only changed Docker images, pushes them to ECR, and runs terraform apply when a PR is merged, using OIDC instead of stored AWS keys and Doppler for config and secrets.",
+                "Went beyond an HTTP-only tutorial to add HTTPS and a custom domain for every service, with ACM certificates validated through Cloudflare DNS and a Cloudflare API token, all in Terraform.",
+                "Adopted CloudWatch to monitor the AWS services, which made deployment issues much easier to diagnose, and rehearsed a full destroy and rebuild of the environment.",
+              ],
+            },
+            {
+              name: "Accounting integration sandbox: EC2, Acumatica, Apideck",
+              points: [
+                "Stood up a Windows Server EC2 sandbox running Acumatica ERP and QuickBooks Desktop, reachable only through Systems Manager Fleet Manager single sign-on, and right-sized it to cut its hourly cost by more than a third.",
+                "Made the sandbox rebuildable with Terraform: new VMs launch from the newest saved AMI with all software preinstalled, and AMI copies are kept in a versioned, delete-protected S3 bucket.",
+                "Integrated Acumatica with the Apideck unified accounting API over OAuth 2.0 and a Cloudflare tunnel, and built a TypeScript/Express endpoint that returns Acumatica customers through Apideck.",
+                "Traced and fixed 502, 401 and 500 errors across IIS, Apideck and Acumatica (a site path, mismatched app keys and an API endpoint version), and documented every step in a team runbook.",
+              ],
+            },
+          ],
+        },
       ],
     },
     {
-      heading: "Skills & Certificates",
+      heading: "Projects",
       items: [
+        {
+          title: "Skate Lodge",
+          dates: "Nov 2026 – Present",
+          links: ["https://skate-lodge.vercel.app", "https://github.com/iiSurf/Skate-Lodge"],
+          points: [
+            "Built a full-stack web app for Puget Sound skaters and UW Figure Skating on Vercel and Supabase Postgres.",
+            "Secured multi-user data with row-level security on every table, two-step sign-in, rate limits and a strict CSP.",
+            "Combined rink schedules from Google Calendar and rink sites, with permission, through a GitHub Actions cron job.",
+            "Covered the app with 1,500+ Node tests and 90 SQL test suites in CI, plus bug and security audits by AI agents.",
+          ],
+        },
+        {
+          title: "AI Agentic Seattle World Cup Concierge",
+          dates: "Jun 2026",
+          links: ["https://github.com/iiSurf/aiAgenticHelper"],
+          points: [
+            "Built a conversational AI agent on Azure AI Foundry (gpt-4.1-mini) with a constrained system prompt and a web search tool, giving real-time World Cup 2026 match, venue and transit answers past its training cutoff.",
+            "Developed a Python Flask backend on the OpenAI Responses API that keeps only the last 3 exchanges of history, preserving context while capping token growth and cost.",
+            "Hardened the chat UI against XSS and prompt injection with bleach sanitization of rendered markdown, server-side input length limits and safe external links.",
+          ],
+        },
+        {
+          title: "Java Craps Casino Game",
+          dates: "Dec 2025",
+          links: ["https://github.com/iiSurf/javaCrapsGame"],
+          points: [
+            "Built a desktop Craps game in Java Swing with OOP, keeping the betting rules separate from the UI for testability.",
+          ],
+        },
+      ],
+    },
+    {
+      heading: "Skills",
+      items: [
+        { label: "Languages", text: "TypeScript, JavaScript, Python, Java, SQL, C, HTML/CSS, Bash" },
+        { label: "Cloud and DevOps", text: "AWS (ECS Fargate, EC2, S3, CloudFront, CloudWatch, IAM), Terraform, Docker, GitHub Actions, Azure (AI Foundry), Cloudflare, Doppler, Vercel" },
+        { label: "Frameworks and APIs", text: "Node.js, Express, React, Flask, REST, OAuth 2.0, OpenAI Responses API, MediaPipe" },
+        { label: "Databases and tools", text: "PostgreSQL (Supabase), MongoDB, SQL Server, Valkey (Redis compatible), Git/GitHub, Postman" },
+        { label: "Practices", text: "Object-oriented design, CI/CD, infrastructure as code, unit testing (JUnit), Agile/Scrum, prompt engineering" },
+      ],
+    },
+    {
+      heading: "Education and certifications",
+      items: [
+        {
+          title: "University of Washington Tacoma",
+          place: "B.S. in Computer Science",
+          dates: "Expected Jun 2027",
+          text: "Relevant coursework: Data Structures, Algorithms, Object-Oriented Programming, Discrete Mathematics.",
+        },
+        { title: "Software Engineering Bootcamp Certificate", place: "Per Scholas, Seattle, WA", dates: "Apr 2024 – Aug 2024" },
         "AWS Certified Cloud Practitioner",
         "Microsoft Certified: Azure Fundamentals",
-        "Java, Javascript, AWS, Azure, React",
       ],
     },
     {
-      heading: "Figure skating",
+      heading: "Activities",
       items: [
-        "Pre Free Skate",
-        "UW Figure Skating Team",
-        "[One thing you did or learned there]",
+        {
+          title: "Puget Sound Programming Competition (UW)",
+          place: "Solved 5 of 8 algorithm problems in 4 hours, team of 3",
+          dates: "May 2026",
+        },
+        {
+          title: "Seattle Open Source AI Agent Hackathon (Microsoft)",
+          place: "Python LLM resume tailor, 6-hour build, team of 4",
+          dates: "Sep 2024",
+        },
+        { title: "UW Figure Skating Team", place: "Pre Free Skate level" },
       ],
     },
   ],
   resumeLink: "",
   resumeLinkLabel: "Download my resume (PDF)",
+
+  contactLink: "https://www.linkedin.com/in/nick-hsd",
+  contactLinkLabel: "Open my LinkedIn",
+  contactTitle: "Write to me on LinkedIn",
+  contactText: "Hiring, working on something, or want to join the UW Figure Skating Team? Message me or send an invite, and I'll reply.",
 };
 
 /*

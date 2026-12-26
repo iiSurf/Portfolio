@@ -1996,8 +1996,12 @@
 
   var view = { s: 1, ox: 0, oy: 0, my: 0, w: 0, h: 0, dpr: 1 };
   function measure() {
-    applyLayout();
     var r = $("heroBack").getBoundingClientRect();
+    // printing the resume hides the lake, and turns a phone's page into a sheet of paper, which lands here: a lake with
+    // no size has nothing to fit (and fitTitle would never finish). It is measured again when the screen comes back.
+    if (!r.width || !r.height) return;
+    applyLayout();
+    r = $("heroBack").getBoundingClientRect();
     var vb = layout.viewBox;
     view.w = r.width; view.h = r.height;
     view.s = Math.max(view.w / vb[2], view.h / vb[3]);
@@ -3201,7 +3205,7 @@
     return String(s).replace(/[&<>"']/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]; });
   }
 
-  /* ---------- The skate fitting shop: About me and the resume (window.ABOUT in cards.js) ---------- */
+  /* ---------- The skate fitting shop: About me, the resume and the postcard (window.ABOUT in cards.js) ---------- */
 
   // Used when cards.js has no ABOUT block, or for any field that is missing or broken, so About always finds nic.
   var ABOUT_DEFAULT = {
@@ -3211,11 +3215,37 @@
     about: "I have a passion for figure skating, ask me about how to join the UW Figure Skating Team. I'm learning to build websites and apps. This quarter I'm making six projects, and each one gets its own little shop in the village by the lake.",
     traits: ["Hardworking", "Not afraid to fail", "Attentive"],
     keeperSays: "Welcome in! Let's find you the perfect fit.",
-    resumeLinkLabel: "Download my resume"
+    resumeName: "Nick",
+    resumeRole: "Resume",
+    resumeLinkLabel: "Download my resume",
+    contactLinkLabel: "Open my LinkedIn",
+    contactTitle: "Write to me on LinkedIn",
+    contactText: "Message me or send an invite, and I'll reply."
   };
   function isText(v) { return (typeof v === "string" && v.trim() !== "") || (typeof v === "number" && isFinite(v)); }
   function textOr(v, def) { return isText(v) ? String(v).trim() : def; }
   function textList(v) { return (Array.isArray(v) ? v : isText(v) ? [v] : []).filter(isText).map(function (t) { return String(t).trim(); }); }
+  // One item of the resume: just some words, a labelled line ({ label, text }), or an entry ({ title, place, dates, text,
+  // links, points or groups }). null for anything empty, so one slip in cards.js only loses that item.
+  function readResumeItem(it) {
+    if (isText(it)) return { kind: "line", text: textOr(it, "") };
+    if (!it || typeof it !== "object") return null;
+    if (!isText(it.title)) return isText(it.text) ? { kind: isText(it.label) ? "label" : "line", label: textOr(it.label, ""), text: textOr(it.text, "") } : null;
+    var groups = (Array.isArray(it.groups) ? it.groups : []).map(function (g) {
+      return g && typeof g === "object" ? { name: textOr(g.name, ""), points: textList(g.points) } : null;
+    }).filter(function (g) { return g && g.points.length; });
+    var points = textList(it.points);
+    if (points.length) groups.unshift({ name: "", points: points });
+    return { kind: "entry", title: textOr(it.title, ""), place: textOr(it.place, ""), dates: textOr(it.dates, ""), text: textOr(it.text, ""), links: textList(it.links), groups: groups };
+  }
+  // Where to write to me: my LinkedIn profile, or any other page. The https:// can be missing, and whatever LinkedIn or its
+  // Share button puts after my name goes. "" for anything else (an email address, LinkedIn's front page), so the
+  // Contact tab never leads nowhere.
+  function contactAddress(v) {
+    var url = textOr(v, "").replace(/^(?=(www\.)?linkedin\.com\/)/i, "https://");
+    if (/^https?:\/\/([a-z]+\.)?linkedin\.com(\/|$)/i.test(url)) return (/^https?:\/\/[^\/]+\/in\/[^\/?#\s]+/i.exec(url) || [""])[0];
+    return /^https?:\/\/[^\s\/@]+\.[^\s\/@]+(\/\S*)?$/i.test(url) ? url : "";
+  }
   // Tidy up window.ABOUT field by field, so one slip in cards.js never hides the shop or the page
   function readAbout(src) {
     var d = ABOUT_DEFAULT;
@@ -3229,10 +3259,19 @@
       traits: src.traits === undefined ? d.traits : textList(typeof src.traits === "string" ? src.traits.split(",") : src.traits),
       keeperSays: textOr(src.keeperSays, d.keeperSays),
       resume: resume.map(function (sec) {
-        return sec && typeof sec === "object" ? { heading: textOr(sec.heading, ""), items: textList(sec.items) } : null;
+        if (!sec || typeof sec !== "object") return null;
+        return { heading: textOr(sec.heading, ""), items: (Array.isArray(sec.items) ? sec.items : [sec.items]).map(readResumeItem).filter(Boolean) };
       }).filter(function (sec) { return sec && (sec.heading || sec.items.length); }),
+      resumeName: textOr(src.resumeName, d.resumeName),
+      resumeRole: textOr(src.resumeRole, d.resumeRole),
+      resumeSummary: textOr(src.resumeSummary, ""),
+      resumeLinks: textList(src.resumeLinks),
       resumeLink: textOr(src.resumeLink, ""),
-      resumeLinkLabel: textOr(src.resumeLinkLabel, d.resumeLinkLabel)
+      resumeLinkLabel: textOr(src.resumeLinkLabel, d.resumeLinkLabel),
+      contactLink: contactAddress(src.contactLink),   // "" keeps the Contact tab away
+      contactLinkLabel: textOr(src.contactLinkLabel, d.contactLinkLabel),
+      contactTitle: textOr(src.contactTitle, d.contactTitle),
+      contactText: textOr(src.contactText, d.contactText)
     };
   }
 
@@ -5011,14 +5050,106 @@
     return '<a class="board-link" href="' + esc(href) + '"' + (/^https?:/i.test(href) ? ' target="_blank" rel="noopener"' : "") + ">" + esc(label) + " &rarr;</a>";
   }
 
+  // The resume: a sheet of cream paper on the board, like the banner over the lake. It also prints as a page of its own
+  // (@media print in style.css), so its links show their address, which still says something on paper.
+  function shortLink(href) { return href.replace(/^https?:\/\/(www\.)?/i, "").replace(/\/$/, ""); }
+  function sheetLink(href) {
+    return /^https?:\/\//i.test(href) ? '<a href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(shortLink(href)) + "</a>" : "";
+  }
+  function pointsHTML(list) {
+    return '<ul class="rs-list">' + list.map(function (t) { return "<li>" + withTodos(t) + "</li>"; }).join("") + "</ul>";
+  }
+  function entryHTML(e) {
+    var links = e.links.map(sheetLink).join("");
+    return '<div class="rs-entry"><div class="rs-top"><h5 class="rs-title">' + withTodos(e.title) + "</h5>" +
+      (e.dates ? '<p class="rs-dates">' + withTodos(e.dates) + "</p>" : "") + "</div>" +
+      (e.place ? '<p class="rs-place">' + withTodos(e.place) + "</p>" : "") +
+      (links ? '<p class="rs-links">' + links + "</p>" : "") +
+      (e.text ? '<p class="rs-text">' + withTodos(e.text) + "</p>" : "") +
+      e.groups.map(function (g) { return (g.name ? '<h6 class="rs-group">' + withTodos(g.name) + "</h6>" : "") + pointsHTML(g.points); }).join("") + "</div>";
+  }
+  function resumeItemsHTML(items) {
+    var out = "", run = [], kind = "";
+    // plain lines that follow each other share one list, and so do labelled ones
+    var flush = function () {
+      if (kind === "line") out += pointsHTML(run.map(function (it) { return it.text; }));
+      if (kind === "label") out += '<dl class="rs-rows">' + run.map(function (it) { return "<div><dt>" + withTodos(it.label) + "</dt><dd>" + withTodos(it.text) + "</dd></div>"; }).join("") + "</dl>";
+      run = []; kind = "";
+    };
+    items.forEach(function (it) {
+      if (it.kind !== kind) flush();
+      if (it.kind === "entry") { out += entryHTML(it); return; }
+      kind = it.kind; run.push(it);
+    });
+    flush();
+    return out;
+  }
+  function resumeHTML(A) {
+    if (!A.resume.length) return '<p class="board-text">My resume is coming soon.</p>';
+    var own = A.resumeLink && !/^(javascript|data|vbscript):/i.test(A.resumeLink);
+    // the postcard's address joins my other links, unless it is one of them already. On paper this page's own does too.
+    var links = A.resumeLinks.slice();
+    if (A.contactLink && links.map(shortLink).indexOf(shortLink(A.contactLink)) < 0) links.push(A.contactLink);
+    var here = /^https?:$/.test(location.protocol) ? location.origin + location.pathname.replace(/index\.html$/, "") : "";
+    return '<article class="rs">' +
+      '<header class="rs-head"><p class="rs-name">' + withTodos(A.resumeName) + "</p>" +
+        '<h4 class="rs-role">' + withTodos(A.resumeRole) + "</h4>" +
+        (A.resumeSummary ? '<p class="rs-sum">' + withTodos(A.resumeSummary) + "</p>" : "") +
+        '<p class="rs-links">' + links.map(sheetLink).join("") + (here ? '<span class="rs-paper">' + sheetLink(here) + "</span>" : "") + "</p>" +
+        '<div class="rs-do">' + (A.contactLink ? '<button type="button" class="rs-btn main" data-act="contact">Contact me</button>' : "") +
+          (own ? '<a class="rs-btn" href="' + esc(A.resumeLink) + '" target="_blank" rel="noopener">' + esc(A.resumeLinkLabel) + "</a>"
+            : '<button type="button" class="rs-btn" data-act="print">Print or save as PDF</button>') + "</div>" +
+      "</header>" +
+      A.resume.map(function (sec) {
+        return '<section class="rs-sec">' + (sec.heading ? '<h4 class="rs-h">' + withTodos(sec.heading) + "</h4>" : "") + resumeItemsHTML(sec.items) + "</section>";
+      }).join("") + "</article>";
+  }
+
+  // The postcard's stamp: the mountains at dusk and a white skate. It costs 1½, the turns in an axel.
+  function stampSVG() {
+    return '<svg class="pc-stamp" viewBox="0 0 104 120" aria-hidden="true" focusable="false">' +
+      '<defs><linearGradient id="pcSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#31206e"/><stop offset=".5" stop-color="#c9438f"/><stop offset=".9" stop-color="#ffb47f"/></linearGradient>' +
+      '<linearGradient id="pcIce" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7acc6"/><stop offset="1" stop-color="#7484d6"/></linearGradient>' +
+      '<clipPath id="pcArt"><rect x="12" y="12" width="80" height="76" rx="2"/></clipPath>' +
+      // the little round bites along a stamp's edge
+      '<mask id="pcBite"><rect x="4" y="4" width="96" height="112" fill="#fff"/><rect x="4" y="4" width="96" height="112" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 8"/></mask></defs>' +
+      '<g mask="url(#pcBite)"><rect x="4" y="4" width="96" height="112" fill="#ffffff"/>' +
+      '<g clip-path="url(#pcArt)"><rect x="12" y="12" width="80" height="60" fill="url(#pcSky)"/><circle cx="76" cy="27" r="6.5" fill="#fff2c8"/>' +
+      '<path d="M6,66 L30,34 L44,52 L60,28 L98,68 Z" fill="#c79be6"/><path d="M30,34 L23,43.4 L28,42 L31,46 L35,41 L38,44.4 Z M60,28 L50,42.6 L56,40.4 L60,46 L65,40.4 L72,42.6 Z" fill="#ffffff"/>' +
+      '<rect x="12" y="64" width="80" height="26" fill="url(#pcIce)"/><path d="M12,66 Q34,61 52,65 T92,64 V67 H12 Z" fill="#ffffff"/>' +
+      '<g fill="#2a1650"><path d="M18,66 l-6,0 l4,-7 l-2.6,0 l4.6,-8 l4.6,8 l-2.6,0 l4,7 Z"/><path d="M85,66 l-7,0 l4.6,-8 l-3,0 l5.4,-10 l5.4,10 l-3,0 l4.6,8 Z"/></g>' +
+      '<g transform="translate(24,36) scale(.6)">' + windowSkate() + "</g></g>" +
+      '<g font-family="Unbounded, Arial Black, sans-serif" font-weight="800" fill="#31206e"><text x="12" y="103.5" font-size="6.6" letter-spacing=".2">LAKE POST</text><text x="92.5" y="105" font-size="12.5" text-anchor="end">1½</text></g></g></svg>';
+  }
+  // The postmark that lands on it, with today's date
+  function postmarkSVG() {
+    var d = new Date(), month = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"][d.getMonth()];
+    return '<svg class="pc-mark" viewBox="0 0 176 100" aria-hidden="true" focusable="false"><defs><path id="pcRing" d="M15.5,50 a34.5,34.5 0 1,1 69,0 a34.5,34.5 0 1,1 -69,0"/></defs>' +
+      '<g fill="none" stroke="#31206e" stroke-width="2.6"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="28"/>' +
+      '<path d="M99,26 q9,-7 18,0 t18,0 t18,0 t18,0 M101,42 q9,-7 18,0 t18,0 t18,0 t16,0 M101,58 q9,-7 18,0 t18,0 t18,0 t16,0 M99,74 q9,-7 18,0 t18,0 t18,0 t18,0" stroke-linecap="round"/></g>' +
+      '<g font-family="Unbounded, Arial Black, sans-serif" font-weight="800" fill="#31206e"><text font-size="8"><textPath href="#pcRing" textLength="210" lengthAdjust="spacing">SKATE FITTING • BY THE LAKE •</textPath></text>' +
+      '<text x="50" y="48" font-size="10" text-anchor="middle">' + month + " " + d.getDate() + '</text><text x="50" y="61" font-size="9" text-anchor="middle">' + d.getFullYear() + "</text></g></svg>";
+  }
+  // The Contact tab: a postcard from me, with the address to write to. The address and the button are one link.
+  function postcardHTML(A) {
+    return '<div class="pc">' +
+      '<h4 class="pc-title">' + withTodos(A.contactTitle) + "</h4>" +
+      '<div class="pc-post">' + stampSVG() + postmarkSVG() + "</div>" +
+      '<p class="pc-note">' + withTodos(A.contactText) + "</p>" +
+      '<a class="pc-to" href="' + esc(A.contactLink) + '" target="_blank" rel="noopener"><span class="pc-label">Find me at</span>' +
+        '<span class="pc-lines">' + esc(shortLink(A.contactLink)).replace(/\/in\//, "$&<wbr>") + "</span>" +
+        '<span class="rs-btn main">' + esc(A.contactLinkLabel) + "</span></a>" +
+    "</div>";
+  }
+
   // Inside the skate fitting shop: the snowy window on the left, a slatwall with the boots at eye level, guards, blades
   // and a tall unit of boot boxes, the shopkeeper fitting a skater with new skates in front, and a letter board with tabs
-  // for About me, the resume and (in an artifact's shop) its card.
+  // for About me, the resume, the postcard (once cards.js has a contactLink) and (in an artifact's shop) its card.
   function fitInteriorHTML(s) {
     var A = ABOUT, a = s.a, p = fitPalette(s), done = a && a.status === "done";
-    var tabs = [["about", "About me"], ["resume", "Resume"]];
+    var tabs = [["about", A.contactLink ? "About" : "About me"], ["resume", "Resume"]];   // shorter once there are four
+    if (A.contactLink) tabs.push(["contact", "Contact"]);
     if (a) tabs.push(["art", "Artifact " + a.number]);
-    var todo = A.resume.some(function (sec) { return /\[[^\]]*\]/.test(sec.heading + sec.items.join(" ")); });
     var panel = function (key, inner) {
       return '<div class="fit-panel" id="fitPanel-' + key + '" role="tabpanel" aria-labelledby="fitTab-' + key + '" tabindex="0">' + inner + "</div>";
     };
@@ -5026,14 +5157,11 @@
       '<h3 class="row label fit-plabel">About me</h3>' +
       '<p class="board-text">' + withTodos(A.about) + "</p>" +
       (A.traits.length ? '<ul class="fit-traits" aria-label="What I\'m like">' + A.traits.map(function (t) { return "<li>" + withTodos(t) + "</li>"; }).join("") + "</ul>" : ""));
+    var sheet = resumeHTML(A);
     var resume = panel("resume",
       '<h3 class="row label fit-plabel">Resume</h3>' +
-      (todo ? '<p class="fit-note"><span aria-hidden="true">&#9998;</span> Still being filled in</p>' : "") +
-      (A.resume.length ? A.resume.map(function (sec) {
-        return (sec.heading ? '<h4 class="row label fit-rhead">' + withTodos(sec.heading) + "</h4>" : "") +
-          (sec.items.length ? '<ul class="fit-list">' + sec.items.map(function (t) { return "<li>" + withTodos(t) + "</li>"; }).join("") + "</ul>" : "");
-      }).join("") : '<p class="board-text">My resume is coming soon.</p>') +
-      (A.resumeLink && boardLink(A.resumeLink, A.resumeLinkLabel) ? '<div class="row foot">' + boardLink(A.resumeLink, A.resumeLinkLabel) + "</div>" : ""));
+      (sheet.indexOf('class="todo"') >= 0 ? '<p class="fit-note"><span aria-hidden="true">&#9998;</span> Still being filled in</p>' : "") + sheet);
+    var contact = A.contactLink ? panel("contact", '<h3 class="row label fit-plabel">Contact</h3>' + postcardHTML(A)) : "";
     var art = a ? panel("art",
       '<div class="row head"><span>Artifact ' + esc(a.number) + '</span><span class="tag">' + (done ? "&#9733; Open" : "&#9825; Idea") + "</span></div>" +
       '<h3 class="row title">' + esc(a.title) + "</h3>" +
@@ -5073,21 +5201,29 @@
         '<div class="fit-top">' +
           '<div class="row head"><span>' + esc(A.shopName) + '</span><span class="tag">&#9733; About me</span></div>' +
           '<h2 class="row title" id="boardTitle">' + withTodos(A.greeting) + "</h2>" +
-          '<div class="row fit-tabs" role="tablist" aria-label="On the board">' + tabs.map(function (t) {
+          '<div class="row fit-tabs' + (tabs.length > 3 ? " four" : "") + '" role="tablist" aria-label="On the board">' + tabs.map(function (t) {
             return '<button type="button" class="fit-tab" role="tab" id="fitTab-' + t[0] + '" data-tab="' + t[0] + '" aria-controls="fitPanel-' + t[0] + '" aria-selected="false" tabindex="-1">' + esc(t[1]) + "</button>";
           }).join("") + "</div>" +
         "</div>" +
-        '<div class="fit-scroll">' + about + resume + art + "</div>" +
+        '<div class="fit-scroll">' + about + resume + contact + art + "</div>" +
       "</section>" +
     "</div>";
   }
 
   // The board's tabs. Until this runs (or if it ever fails) there are no tabs and every section shows, one under another.
-  function wireTabs(box, first) {
-    var board = box.querySelector(".fit-board");
+  // The resume and the postcard are for reading, so the board grows for them (.reading in style.css).
+  function wireTabs(box, s, first) {
+    var board = box.querySelector(".fit-board"), room = box.querySelector(".fit-room");
     if (!board) return;
     var tabs = Array.prototype.slice.call(board.querySelectorAll(".fit-tab")), scroller = board.querySelector(".fit-scroll");
-    var pick = function (t, focus) {
+    var named = function (key) { return tabs.filter(function (b) { return b.getAttribute("data-tab") === key; })[0]; };
+    // byHand: a visitor picked it, so the address follows, and copying it brings someone else to the same tab
+    var pick = function (t, focus, byHand) {
+      var key = t.getAttribute("data-tab");
+      room.classList.toggle("reading", key === "resume" || key === "contact");
+      room.classList.toggle("postcard", key === "contact");
+      document.documentElement.classList.toggle("resume-open", key === "resume");
+      if (byHand) { try { history.replaceState(history.state, "", shopHash(s, key)); } catch (e) {} }
       tabs.forEach(function (b) {
         var on = b === t, panel = $(b.getAttribute("aria-controls"));
         b.setAttribute("aria-selected", on ? "true" : "false");
@@ -5098,20 +5234,36 @@
       if (focus) t.focus();
     };
     tabs.forEach(function (b, k) {
-      b.addEventListener("click", function () { pick(b, false); });
+      b.addEventListener("click", function () { pick(b, false, true); });
       // arrow keys move between the tabs (and show them), Home and End jump to the first and last
       b.addEventListener("keydown", function (e) {
         var n = tabs.length, j = { ArrowRight: (k + 1) % n, ArrowLeft: (k + n - 1) % n, Home: 0, End: n - 1 }[e.key];
         if (j === undefined) return;
         e.preventDefault();
-        pick(tabs[j], true);
+        pick(tabs[j], true, true);
       });
     });
-    pick(tabs.filter(function (b) { return b.getAttribute("data-tab") === first; })[0] || tabs[0], false);
+    pick(named(first) || tabs[0], false);
     board.classList.add("tabbed");
+    shopState.showTab = function (key, focus, byHand) { if (named(key)) pick(named(key), focus, byHand); };
+    // the resume's own buttons
+    board.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest("[data-act]"), act = b && b.getAttribute("data-act");
+      if (act === "print") window.print();
+      if (act === "contact") shopState.showTab("contact", true, true);
+    });
   }
 
-  var shopState = { open: -1, pushed: false, busy: false, later: false, backPending: false, backTimer: 0 };
+  // A browser names a saved PDF after the page's title, so the title says whose resume it is while one is being printed
+  function bindPrint() {
+    var title = document.title;
+    window.addEventListener("beforeprint", function () {
+      if (document.documentElement.classList.contains("resume-open")) document.title = ABOUT.resumeName + " - " + ABOUT.resumeRole + " - Resume";
+    });
+    window.addEventListener("afterprint", function () { document.title = title; });
+  }
+
+  var shopState = { open: -1, pushed: false, busy: false, later: false, backPending: false, backTimer: 0, showTab: null };
   function doorRect(i) {
     var btn = document.querySelector('.shop[data-i="' + i + '"]');
     var door = btn && btn.querySelector(".shop-door");
@@ -5127,18 +5279,18 @@
     if (ft) { if (on) ft.setAttribute("inert", ""); else ft.removeAttribute("inert"); }
   }
 
-  // i is the shop's place on the street (data-i). tab picks the fitting shop's first tab: "about", "resume" or "art".
+  // i is the shop's place on the street (data-i). tab picks the fitting shop's first tab: "about", "resume", "contact" or "art".
   function enterShop(i, animate, tab) {
     var s = SHOPS[i];
     if (!s || shopState.busy || shopState.open === i) return;
     var box = $("interior");
     box.innerHTML = s.fit ? fitInteriorHTML(s) : s.a.art === "coach" ? coachInteriorHTML(s.a, s.ai) : s.a.art === "language" ? snowInteriorHTML(s.a, s.ai) :
       s.a.art === "lodge" ? lodgeInteriorHTML(s.a, s.ai) : interiorHTML(s.a, s.ai);
-    if (s.fit) safely("board tabs", function () { wireTabs(box, tab || "about"); });
+    if (s.fit) safely("board tabs", function () { wireTabs(box, s, tab || "about"); });
     $("intBack").addEventListener("click", function () { leaveShop(true); });
     shopState.open = i;
     if (animate) {
-      try { history.pushState({ shop: i }, "", shopHash(s)); shopState.pushed = true; } catch (e) { shopState.pushed = false; }
+      try { history.pushState({ shop: i }, "", shopHash(s, tab)); shopState.pushed = true; } catch (e) { shopState.pushed = false; }
     }
     var btn = document.querySelector('.shop[data-i="' + i + '"]');
     var r = doorRect(i);
@@ -5191,16 +5343,16 @@
     }
     var i = shopState.open, box = $("interior");
     var btn = document.querySelector('.shop[data-i="' + i + '"]');
-    document.documentElement.classList.remove("in-shop");
+    document.documentElement.classList.remove("in-shop", "resume-open");
     setInert(false);
     var done = function () {
       box.hidden = true; box.innerHTML = ""; box.style.clipPath = ""; box.style.opacity = "";
-      shopState.open = -1; shopState.busy = false; shopState.pushed = false;
+      shopState.open = -1; shopState.busy = false; shopState.pushed = false; shopState.showTab = null;
       if (btn) btn.focus({ preventScroll: true });
       syncLater();
     };
     // closed without going back through history (a deep link, or the history entry was not ours): tidy the URL
-    try { if (/^#(artifact-|about$)/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search + "#village"); } catch (e) {}
+    try { if (/^#(artifact-|(about|resume|contact)$)/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search + "#village"); } catch (e) {}
     // Bring the shop on screen first (a deep link opens it with the page at the top of the lake, far above the shop),
     // so the door zooms shut onto a shop people can see and the focus comes back to a visible button. The jump is
     // instant: html scrolls smoothly, and the door's place is measured straight after.
@@ -5222,12 +5374,12 @@
   }
 
   // The address of a shop, and the shop an address points at: #artifact-N (in the fitting shop that is its artifact
-  // tab), or #about for the skate fitting shop
-  function shopHash(s) { return s.fit ? "#about" : "#artifact-" + s.a.number; }
+  // tab), or #about, #resume and #contact for the skate fitting shop's own tabs
+  function shopHash(s, tab) { return s.fit && tab !== "art" ? "#" + (tab || "about") : "#artifact-" + s.a.number; }
   function shopFromHash(h) {
-    var m = /^#artifact-(\d+)/.exec(h || "");
+    var m = /^#artifact-(\d+)/.exec(h || ""), t = /^#(about|resume|contact)$/.exec(h || "");
     if (m) for (var i = 0; i < SHOPS.length; i++) if (SHOPS[i].a && +SHOPS[i].a.number === +m[1]) return { i: i, tab: "art" };
-    if (h === "#about" && fitIndex() >= 0) return { i: fitIndex(), tab: "about" };
+    if (t && fitIndex() >= 0) return { i: fitIndex(), tab: t[1] };
     return null;
   }
 
@@ -5236,7 +5388,12 @@
     shopState.backPending = false; clearTimeout(shopState.backTimer);
     if (shopState.busy) { shopState.later = true; return; }
     var t = shopFromHash(location.hash);
-    if (t) {
+    // already in the fitting shop, and the address now names another of its tabs
+    if (t && t.i === shopState.open && shopState.showTab) {
+      shopState.showTab(t.tab);
+      shopState.pushed = !!(history.state && history.state.shop === t.i);
+    }
+    else if (t) {
       enterShop(t.i, false, t.tab);
       // Forward into a shop we opened earlier: its entry is ours again, so closing goes back through history
       if (shopState.open >= 0 && history.state && history.state.shop === shopState.open) shopState.pushed = true;
@@ -5265,32 +5422,32 @@
     }
   }
 
-  // "About" links (the navigation and the village text) open the skate fitting shop: the page glides down to its
-  // door, then the door zooms open as usual. Without script.js they still jump down to the street (#about).
+  // "About" and "Resume" links (the navigation and the village text) open the skate fitting shop on that tab: the page
+  // glides down to its door, then the door zooms open as usual. Without script.js #about still jumps down to the street.
   var aboutWait = 0;
   function bindAboutLinks() {
     document.addEventListener("click", function (e) {
-      var link = e.target.closest && e.target.closest('a[href="#about"]');
+      var link = e.target.closest && e.target.closest('a[href="#about"], a[href="#resume"], a[href="#contact"]');
       if (!link || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       var i = fitIndex();
       if (i < 0 || !document.querySelector('.shop[data-i="' + i + '"]')) return;   // no shop to open: just follow the link
       e.preventDefault();
-      openFitShop(i);
+      openFitShop(i, link.getAttribute("href").slice(1));
     });
   }
-  function openFitShop(i) {
+  function openFitShop(i, tab) {
     if (shopState.open >= 0 || shopState.busy || aboutWait) return;
     var btn = document.querySelector('.shop[data-i="' + i + '"]'), root = document.documentElement;
     var onScreen = function () {
       var r = doorRect(i);
       return r && r.top >= 0 && r.bottom <= window.innerHeight && r.left >= 0 && r.right <= window.innerWidth;
     };
-    if (onScreen()) { enterShop(i, true, "about"); return; }
+    if (onScreen()) { enterShop(i, true, tab); return; }
     if (reduceMotion) {
       root.style.scrollBehavior = "auto";
       btn.scrollIntoView({ block: "center", inline: "center" });
       root.style.scrollBehavior = "";
-      enterShop(i, true, "about");
+      enterShop(i, true, tab);
       return;
     }
     btn.scrollIntoView({ behavior: "smooth", block: "center", inline: "center" });
@@ -5300,7 +5457,7 @@
       var now = Math.round(window.scrollY || window.pageYOffset || 0) + "," + Math.round(street ? street.scrollLeft : 0);
       still = now === last ? still + 1 : 0;
       last = now;
-      if ((still >= 3 && onScreen()) || Date.now() - t0 > 1600) { aboutWait = 0; enterShop(i, true, "about"); }
+      if ((still >= 3 && onScreen()) || Date.now() - t0 > 1600) { aboutWait = 0; enterShop(i, true, tab); }
       else aboutWait = requestAnimationFrame(wait);
     };
     aboutWait = requestAnimationFrame(wait);
@@ -5324,6 +5481,7 @@
   safely("shops", renderShops);
   safely("shop interiors", bindShops);
   safely("about links", bindAboutLinks);
+  safely("printing", bindPrint);
   safely("village", buildVillageStars);
   safely("layout", measure);
   safely("skaters", buildSkaters);

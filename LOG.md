@@ -876,3 +876,40 @@ The feedback on the card: "For the final card, add how phase 6 goes." The card n
 
 - The gate sentence now says what's done (the bad-day plan, spike alerts, logs cleared after 30 days, each reviewed) and what's left (a real restore, someone else reading the privacy page, a real sign-in email sender). `?v=20261213e`.
 - Checked: `node --check cards.js`. Not checked: Safari, a real phone.
+
+---
+
+## 2026-12-25 · My resume, and a postcard with my LinkedIn
+
+### What I asked for
+
+- Fill in the resume in Artifact 1's shop. It was mostly empty, and I have a finished resume to fill it from.
+- Decide whether the site needs a contact form. My contact details aren't on it, for privacy. Should recruiters get a form that fits the site, or is a message on GitHub enough?
+- Either way, make the resume part of the shop better.
+- Then, once I saw the form: keep the design, but show my LinkedIn instead of asking people for an email.
+
+### What changed
+
+- `cards.js`: my resume is in, from my latest version. It has the Outpave internship, three projects, skills, education and certifications, and activities, and no "fill me in" boxes are left.
+  - The internship now ends in November 2026 (it said "Present").
+  - The bootcamp certificate says Per Scholas, Seattle.
+  - Skate Lodge's numbers were counted from its repo today: 1,500+ Node tests and 90 SQL test suites.
+  - TCSS 490 is gone, because my resume doesn't list it.
+  - There's no email address, phone number or home address.
+- The Resume tab is now a sheet of cream paper with a scalloped edge. Each job or project has its dates on the right and its bullets underneath, skills are in rows, and projects link to their site and repo. The board grows while the tab is open, so more of the resume shows at once.
+- "Print or save as PDF" turns it into a one-page resume with my first name at the top. It prints in the plain body font, so hiring software can read every word.
+- The resume has its own address, `#resume`, and a link in the menu at the top, so I can send a recruiter straight to it.
+- A way to reach me: GitHub took private messages away in 2012, so all a recruiter could do there is open a public issue. The first version was a form that emailed me through a service called Web3Forms. I chose my LinkedIn instead. There's nothing to sign up for, and no service keeps people's messages.
+- The form's design stayed. My LinkedIn is on a postcard in its own Contact tab (`#contact`), with an airmail edge, ruled lines, and a stamp with today's postmark. It's also at the top of the resume, on the page and on paper.
+- The fourth link made the menu wrap on phones and small tablets. It now tightens up, or takes a second row on purpose.
+- `README.md` explains the new resume fields, the postcard and the new addresses.
+- The stylesheet and scripts are at `?v=20261225b`, so browsers fetch the new files.
+
+### Checked
+
+- In headless Chrome on a local copy: 34 checks of the tabs, the addresses, Back and Forward, the resume and the postcard all pass. They include my LinkedIn address pasted ten different ways, and things that aren't an address at all, which keep the Contact tab hidden.
+- The menu fits at 30 window sizes, from 320 to 1280 pixels wide. Nothing on the postcard overlaps at 26, from a small phone to a wide monitor. On the smallest phones, and on phones held sideways, the button is a short scroll away. An accessibility scan of the three tabs, at computer and phone size, found no problems.
+- The resume prints on one page: Letter and A4 in Chrome, and Letter in WebKit (the engine inside Safari). All 678 of its words read back out of those PDFs.
+- Two printing problems turned up and are fixed. Printing froze the page from a narrow window, because the title kept trying to fit a lake that printing had hidden. And some letters of the display font got lost in WebKit's PDFs.
+- Before and after pictures of 45 screens: only the menu and this shop's tabs changed, except at 700 pixels wide, where the lake also moved a little to make room for the menu's second row.
+- Not checked: the LinkedIn page itself (LinkedIn turns automated visits away), the live site (not pushed yet), Safari on a Mac, Firefox, or a real phone.
